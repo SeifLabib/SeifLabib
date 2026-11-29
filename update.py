@@ -72,6 +72,119 @@ class SVG:
         self.add(f'<text x="{x}" y="{y}" font-family="DejaVu Sans Mono, monospace" font-size="{size}" fill="{c}" font-weight="{700 if bold else 400}" {extra}>{escape(str(t))}</text>')
     def end(self):return '\n'.join(self.s+['</svg>'])
 
+# DSP demonstration: a deterministic, periodic synthetic signal. No microphone,
+# audio files, third-party packages, or measured device data are used.
+DSP_FS = 2048
+DSP_PERIOD = 4
+DSP_NFFT = 128
+DSP_HOP = 32
+DSP_ANIMATION_SECONDS = 8  # both displays play at half real-time, in sync
+
+
+def synthetic_signal():
+    rng = random.Random(22)
+    samples = []
+    for n in range(DSP_FS * DSP_PERIOD):
+        t = n / DSP_FS
+        a = 2 * math.pi * t / DSP_PERIOD
+        # AM fundamental, pulsed harmonic, and a sinusoidal FM chirp.
+        fundamental = (.26 + .16 * math.sin(a)) * math.sin(2 * math.pi * 64 * t)
+        harmonic = .15 * (.5 + .5 * math.cos(2*a)) * math.sin(2 * math.pi * 128 * t)
+        chirp = .20 * math.sin(2 * math.pi * 320 * t - 112 * DSP_PERIOD * math.cos(a))
+        samples.append(fundamental + harmonic + chirp + .012 * rng.uniform(-1, 1))
+    return samples
+
+
+def stft_db(samples):
+    """Periodic, causal Hann-window STFT, one-sided peak amplitude in dBFS."""
+    nfft, hop = DSP_NFFT, DSP_HOP
+    hann = [.5 - .5 * math.cos(2 * math.pi * n / nfft) for n in range(nfft)]
+    # Show 0–512 Hz, inclusive. A direct DFT is small enough for this demo.
+    bins = 512 * nfft // DSP_FS + 1
+    kernels = [[complex(math.cos(-2*math.pi*k*n/nfft), math.sin(-2*math.pi*k*n/nfft)) * hann[n]
+                for n in range(nfft)] for k in range(bins)]
+    gain = sum(hann)
+    frames = []
+    for end in range(hop, len(samples)+1, hop):
+        frame = [samples[(end-nfft+n) % len(samples)] for n in range(nfft)]
+        levels = []
+        for k, kernel in enumerate(kernels):
+            amp = abs(sum(v*w for v,w in zip(frame,kernel))) / gain
+            if k != 0 and k != nfft//2:
+                amp *= 2
+            levels.append(20 * math.log10(max(amp, 1e-8)))
+        frames.append(levels)
+    return frames
+
+
+def scrolling_group(s, name, x, y, w, h, period_px):
+    # Local clipping and identical time bases: the right edge is the current
+    # synthetic sample time on both displays. CSS runs without JavaScript.
+    s.add(f'<defs><clipPath id="{name}-clip"><rect width="{w}" height="{h}"/></clipPath></defs>')
+    s.add(f'<style>@keyframes {name}-scroll{{from{{transform:translateX(0px)}}to{{transform:translateX(-{period_px}px)}}}} .{name}-scroll{{animation:{name}-scroll {DSP_ANIMATION_SECONDS}s linear infinite}} @media(prefers-reduced-motion:reduce){{.{name}-scroll{{animation:none!important}}}}</style>')
+    s.add(f'<g transform="translate({x} {y})"><g clip-path="url(#{name}-clip)"><g class="{name}-scroll">')
+
+
+def draw_scope(s, samples):
+    R,T,L = s.rect,s.text,s.line
+    R(37,228,224,102,'#14232a'); R(41,232,216,94,'#526d6c'); R(46,237,206,84,'#10262b')
+    T(51,248,'OSCILLOSCOPE / SYNTH',9,'#bde5c4',True)
+    x,y,w,h = 51,253,196,49
+    R(x,y,w,h,'#0c2025')
+    for i in range(9): L(x+i*w/8,y,x+i*w/8,y+h,'#294449',.55)
+    for i in range(5): L(x,y+i*h/4,x+w,y+i*h/4,'#294449',.55)
+    L(x,y+h/2,x+w,y+h/2,'#486561',.7)
+    history = DSP_FS//8  # 125 ms
+    period_px = w*len(samples)/history
+    scrolling_group(s,'scope',x,y,w,h,period_px)
+    # Include the history before t=0, then exactly one complete loop.
+    points = ' '.join(f'{i*w/history:.2f},{h/2-samples[(i-history)%len(samples)]*(h/2-2):.2f}'
+                      for i in range(len(samples)+history+1))
+    s.add(f'<polyline points="{points}" fill="none" stroke="#a1eaa9" stroke-width="1.05" stroke-linejoin="round"/>')
+    s.add('</g></g></g>')
+    T(51,315,'125 ms  /  +/-1 FS',9,'#a9c8c0'); R(240,308,5,5,'#83d4a0','class="led"')
+
+
+def draw_spectrogram(s, frames):
+    R,T = s.rect,s.text
+    R(650,359,228,88,'#14232a'); R(654,363,220,80,'#526d6c'); R(659,367,210,72,'#101f2b')
+    T(664,377,'STFT / SYNTH',9,'#bde5c4',True)
+    T(864,377,'2 s',8,'#a9c8c0',False,'text-anchor="end"')
+    x,y,w,h = 688,382,175,44
+    palette = ['#142438','#253951','#315b70','#34878a','#70b47f','#c4cf76','#f3c477']
+    R(x,y,w,h,palette[0])
+    history = 2*DSP_FS//DSP_HOP
+    period_px = w*len(frames)/history
+    cw, ch = w/history, h/len(frames[0])
+    scrolling_group(s,'stft',x,y,w,h,period_px)
+    # Adjacent cells with equal color become one SVG path segment. A fixed
+    # -65 to 0 dBFS palette makes changing levels meaningful across time.
+    paths = [[] for _ in palette]
+    for k in range(len(frames[0])):
+        row = len(frames[0])-1-k
+        colors = [min(6,max(0,int((frames[(i-history)%len(frames)][k]+65)*7/65)))
+                  for i in range(len(frames)+history)]
+        start = 0
+        for stop in range(1,len(colors)+1):
+            if stop==len(colors) or colors[stop]!=colors[start]:
+                level=colors[start]
+                if level:
+                    # Absolute endpoints avoid cumulative rounding gaps.
+                    a,b=start*cw,stop*cw
+                    top,bottom=row*ch,(row+1)*ch
+                    paths[level].append(f'M{a:.3f} {top:.3f}H{b:.3f}V{bottom:.3f}H{a:.3f}Z')
+                start=stop
+    for color,segments in zip(palette,paths):
+        if segments: s.add(f'<path fill="{color}" d="{"".join(segments)}" shape-rendering="crispEdges"/>')
+    s.add('</g></g></g>')
+    T(685,388,'512',7,'#a9c8c0',False,'text-anchor="end"')
+    T(685,406,'256',7,'#a9c8c0',False,'text-anchor="end"')
+    T(685,425,'0 Hz',7,'#a9c8c0',False,'text-anchor="end"')
+    T(664,436,'-65',7,'#a9c8c0')
+    for i,color in enumerate(palette): R(682+i*10,430,10,6,color)
+    T(756,436,'0 dBFS',7,'#a9c8c0'); T(864,436,'HANN 128',7,'#a9c8c0',False,'text-anchor="end"')
+
+
 def render(d, character=False):
     s=SVG(960,530); R=s.rect; T=s.text; L=s.line; P=s.poly
     s.add('<title>Living embedded AI studio: commit terminal, DSP scope, contribution calendar and weather</title>')
@@ -85,7 +198,8 @@ def render(d, character=False):
     for y in range(88,405,35): L(20,y,940,y,'#293e46',1)
     for y in [428,450,467]: L(20,y,940,y,'#2c4148',1)
     for x in range(0,960,110): L(480+(x-480)*.76,408,x,469,'#2c4148',1)
-    # window frame, scene clipped
+    # window frame, scene clipped; compact window makes room for a readable scope
+    s.add('<g transform="translate(0 89) scale(1 .69) translate(0 -89)">')
     R(37,89,224,170,'#14232a');R(43,95,212,158,'#527276');R(49,101,200,146,'#0c202f' if d['day'] is not True else '#6b9caa');
     s.add('<defs><clipPath id="window"><rect x="49" y="101" width="200" height="146"/></clipPath></defs><g clip-path="url(#window)">')
     if d['day'] is True: R(181,113,26,26,'#f1d18a');R(175,119,38,14,'#f1d18a')
@@ -105,7 +219,8 @@ def render(d, character=False):
     if d['kind'] in ('cloud','fog','storm'):
         for x,y in [(54,125),(128,142),(198,116)]:R(x,y,53,8,'#6f8991');R(x+8,y-5,33,5,'#6f8991')
     s.add('</g>');R(145,101,7,146,'#527276');R(49,171,200,5,'#527276');R(35,253,228,7,'#809b95');
-    R(37,266,224,22,'#14232a');T(45,280,d['weather'][:34],10,'#b7d9d6');
+    s.add('</g>')
+    R(37,205,224,18,'#14232a');T(45,217,d['weather'][:34],10,'#b7d9d6');
     # shelf with books, plant
     R(285,87,377,6,'#718581');R(290,93,367,4,'#15252c');
     for x,w,h,c in [(300,12,20,'#a56d54'),(314,10,25,'#698e87'),(326,15,18,'#d4a765'),(343,9,23,'#8b8295')]:R(x,87-h,w,h,c)
@@ -133,15 +248,11 @@ def render(d, character=False):
     T(700,272,'TOP 4 / SHARE OF ALL BYTES',9,'#789994');R(781,295,36,13,'#526c70');R(759,307,80,5,'#79918e')
     # desk and legs
     R(35,331,890,13,'#a38462');R(35,344,890,10,'#624f40');R(48,354,21,94,'#3e4e50');R(891,354,21,94,'#3e4e50');R(64,354,6,94,'#72807b');R(891,354,6,94,'#72807b');
-    # oscilloscope below window
-    R(47,292,179,38,'#738984');R(42,291,184,40,'#4c6263');R(49,296,123,29,'#11292c');
-    for x in range(55,170,12):L(x,297,x,324,'#254647',1)
-    for y in range(300,325,6):L(50,y,171,y,'#254647',1)
-    points=' '.join(f'{53+i*2},{310+int(10*math.sin(i*.33)*math.sin(i*.11+.6))}' for i in range(59));s.add(f'<polyline points="{points}" fill="none" stroke="#a1eaa9" stroke-width="1.6" class="wave"/>');
-    for x in (181,198,215):R(x-4,303,8,8,'#21373c');R(x-2,305,4,4,'#c2d0bd')
-    T(181,322,'DSP',9,'#e1eadb',True)
+    # Synchronized synthetic audio visualizations.
+    samples = synthetic_signal()
+    draw_scope(s, samples)
     # audio speaker
-    for x in [237,641]:
+    for x in [279,641]:
         R(x,289,28,42,'#14232a');R(x+4,294,20,32,'#3d565a');R(x+8,299,12,12,'#14232a');R(x+10,301,8,8,'#6b8380');R(x+9,316,10,6,'#14232a')
     # keyboard and mouse
     P('367,310 548,310 558,328 358,328','#607b7b');R(369,313,179,11,'#14252c')
@@ -157,10 +268,8 @@ def render(d, character=False):
     # workstation drawers and lab labels
     R(75,359,157,82,'#233b43');R(80,363,147,73,'#50676a');
     for y in [367,390,413]:R(84,y,139,19,'#354e55');R(142,y+4,23,3,'#a7b9a9')
-    R(711,363,167,70,'#172931');R(718,369,153,58,'#2d464e');T(728,384,'EDGE DEVICE / ARM',10,'#a9c8c0');T(728,401,'DSP + ML WORKBENCH',10,'#a9c8c0');R(728,410,7,7,'#83d4a0','class="led"');R(740,410,7,7,'#e8b16e','class="led"');R(789,405,75,18,'#11292c');
-    for i in range(17):
-        for j in range(4):
-            c=['#263d49','#406f73','#77b59a','#d5ab69'][(i*7+j*3+i*j)%4];R(791+i*4,407+j*4,3,3,c,'class="led"' if (i+j)%7==0 else '')
+    draw_spectrogram(s, stft_db(samples))
+    T(650,355,'DSP + ML WORKBENCH',8,'#d0d9ca')
     # empty stool / optional engineer
     R(430,398,93,12,'#57757a');R(437,410,7,39,'#40585e');R(510,410,7,39,'#40585e');L(444,438,510,438,'#40585e',5)
     if character:
@@ -189,5 +298,3 @@ def pending():
 if __name__=='__main__':
     data=demo() if '--demo' in sys.argv else pending() if '--pending' in sys.argv else collect()
     (ASSETS/'studio.svg').write_text(render(data,True),encoding='utf-8')
-    (ASSETS/'studio-no-character.svg').write_text(render(data,False),encoding='utf-8')
-    (ASSETS/'studio-character.svg').write_text(render(data,True),encoding='utf-8')
