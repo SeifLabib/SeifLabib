@@ -39,3 +39,13 @@ I'm waiting for my replacement ESP32-P4 board before starting my next personal p
 - Digital audio processing and acoustic intelligence
 - Resource-constrained computing and embedded development
 - Computer vision and robotics
+
+I'm interested in collaborating on engineering problems where algorithms, software and hardware meet.
+
+[Connect with me on LinkedIn](https://www.linkedin.com/in/seif-labib/)
+
+<div align="center">
+
+`END OF LOG // BACK TO THE LAB`
+
+</div>
