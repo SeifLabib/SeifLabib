@@ -17,3 +17,10 @@ I enjoy working close to both the signal and the hardware: from acquiring and pr
 | :--- | :--- |
 | **[Lab in Signal & Image Processing](https://github.com/SeifLabib/Lab-in-Signal-Image-Processing)** | Image processing, object detection, tracking and deep learning lab work |
 | **[Automatic Speech Processing](https://github.com/SeifLabib/Automatic-Speech-Processing)** | Speech processing laboratory notebooks, lecture notes and learning resources |
+
+### Professional experience
+
+| Work | Engineering focus | Context |
+| :--- | :--- | :--- |
+| **Embedded audio enhancement** | Audio DSP, feature extraction, model inference in C++ on ARM | Logitech - Internship |
+| **Blood Pressure Estimation** | Physiological signal processing, classical ML and CNNs, end-to-end data pipeline | EdgeVitals - MSc Thesis |
