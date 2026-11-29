@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img">
+<title>Living embedded AI studio: commit terminal, DSP scope, contribution calendar and weather</title>
+<style>.led{animation:blink 2s steps(1,end) infinite}.rain{animation:fall 1.2s linear infinite}.wave{stroke-dasharray:14 5;animation:flow 1.3s linear infinite}.cursor{animation:blink 1s steps(1,end) infinite}.fan{animation:blink .8s steps(1,end) infinite}.bob{animation:bob 2.1s ease-in-out infinite;transform-origin:480px 392px}.armL{animation:typeL .7s ease-in-out infinite alternate;transform-origin:452px 388px}.armR{animation:typeR .55s ease-in-out infinite alternate;transform-origin:510px 388px}@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}@keyframes fall{from{transform:translateY(-12px)}to{transform:translateY(20px)}}@keyframes flow{to{stroke-dashoffset:-38}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}@keyframes typeL{0%{transform:rotate(0deg)}100%{transform:rotate(-5deg)}}@keyframes typeR{0%{transform:rotate(0deg)}100%{transform:rotate(4deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0" y="0" width="960" height="530" fill="#101820" />
+<rect x="12" y="12" width="936" height="506" fill="#22313a" />
+<rect x="16" y="16" width="928" height="498" fill="#15232b" />
+<rect x="20" y="20" width="920" height="53" fill="#101b23" />
+<rect x="20" y="70" width="920" height="3" fill="#344c53" />
+<rect x="32" y="34" width="8" height="8" fill="#8fdfac" class="led"/>
+<text x="48" y="44" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#e1eadb" font-weight="700" >EMBEDDED AI // STUDIO</text>
+<text x="49" y="61" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#819e9b" font-weight="400" >SIGNAL PROCESSING  /  EDGE INTELLIGENCE  /  SYSTEMS</text>
+<text x="926" y="43" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#e5b66e" font-weight="700" text-anchor="end">@SeifLabib</text>
+<text x="926" y="61" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#819e9b" font-weight="400" text-anchor="end">AWAITING FIRST REFRESH</text>
+<rect x="20" y="73" width="920" height="335" fill="#253840" />
+<rect x="20" y="408" width="920" height="61" fill="#192a32" />
+<rect x="20" y="405" width="920" height="5" fill="#43545a" />
+<path d="M20 74L20 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M112 74L112 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M204 74L204 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M296 74L296 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M388 74L388 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M480 74L480 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M572 74L572 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M664 74L664 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M756 74L756 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M848 74L848 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M940 74L940 405" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 88L940 88" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 123L940 123" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 158L940 158" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 193L940 193" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 228L940 228" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 263L940 263" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 298L940 298" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 333L940 333" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 368L940 368" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 403L940 403" stroke="#293e46" stroke-width="1" fill="none" />
+<path d="M20 428L940 428" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M20 450L940 450" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M20 467L940 467" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M115.19999999999999 408L0 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M198.8 408L110 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M282.4 408L220 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M366.0 408L330 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M449.6 408L440 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M533.2 408L550 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M616.8 408L660 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M700.4 408L770 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<path d="M784.0 408L880 469" stroke="#2c4148" stroke-width="1" fill="none" />
+<rect x="37" y="89" width="224" height="170" fill="#14232a" />
+<rect x="43" y="95" width="212" height="158" fill="#527276" />
+<rect x="49" y="101" width="200" height="146" fill="#0c202f" />
+<defs><clipPath id="window"><rect x="49" y="101" width="200" height="146"/></clipPath></defs><g clip-path="url(#window)">
+<polygon points="49,207 87,153 104,170 128,143 176,201 205,161 249,213 249,247 49,247" fill="#314b5a" />
+<polygon points="49,220 92,179 122,210 155,175 206,226 249,192 249,247 49,247" fill="#274550" />
+<rect x="59" y="213" width="17" height="34" fill="#192f3d" />
+<rect x="63" y="218" width="3" height="5" fill="#bca86b" />
+<rect x="69" y="228" width="3" height="4" fill="#789b9a" />
+<rect x="81" y="220" width="17" height="27" fill="#192f3d" />
+<rect x="85" y="225" width="3" height="5" fill="#bca86b" />
+<rect x="91" y="235" width="3" height="4" fill="#789b9a" />
+<rect x="108" y="207" width="17" height="40" fill="#192f3d" />
+<rect x="112" y="212" width="3" height="5" fill="#bca86b" />
+<rect x="118" y="222" width="3" height="4" fill="#789b9a" />
+<rect x="146" y="224" width="17" height="23" fill="#192f3d" />
+<rect x="150" y="229" width="3" height="5" fill="#bca86b" />
+<rect x="156" y="239" width="3" height="4" fill="#789b9a" />
+<rect x="169" y="215" width="17" height="32" fill="#192f3d" />
+<rect x="173" y="220" width="3" height="5" fill="#bca86b" />
+<rect x="179" y="230" width="3" height="4" fill="#789b9a" />
+<rect x="211" y="207" width="17" height="40" fill="#192f3d" />
+<rect x="215" y="212" width="3" height="5" fill="#bca86b" />
+<rect x="221" y="222" width="3" height="4" fill="#789b9a" />
+<rect x="230" y="222" width="17" height="25" fill="#192f3d" />
+<rect x="234" y="227" width="3" height="5" fill="#bca86b" />
+<rect x="240" y="237" width="3" height="4" fill="#789b9a" />
+</g>
+<rect x="145" y="101" width="7" height="146" fill="#527276" />
+<rect x="49" y="171" width="200" height="5" fill="#527276" />
+<rect x="35" y="253" width="228" height="7" fill="#809b95" />
+<rect x="37" y="266" width="224" height="22" fill="#14232a" />
+<text x="45" y="280" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >LAUSANNE / AWAITING DATA</text>
+<rect x="285" y="87" width="377" height="6" fill="#718581" />
+<rect x="290" y="93" width="367" height="4" fill="#15252c" />
+<rect x="300" y="67" width="12" height="20" fill="#a56d54" />
+<rect x="314" y="62" width="10" height="25" fill="#698e87" />
+<rect x="326" y="69" width="15" height="18" fill="#d4a765" />
+<rect x="343" y="64" width="9" height="23" fill="#8b8295" />
+<rect x="622" y="72" width="18" height="15" fill="#a56d54" />
+<rect x="629" y="58" width="4" height="14" fill="#6baf84" />
+<rect x="620" y="60" width="8" height="5" fill="#6baf84" />
+<rect x="633" y="55" width="9" height="6" fill="#85c99b" />
+<rect x="275" y="102" width="390" height="177" fill="#132129" />
+<rect x="281" y="108" width="378" height="165" fill="#607a7b" />
+<rect x="287" y="114" width="366" height="153" fill="#101d25" />
+<rect x="294" y="120" width="352" height="21" fill="#243b3d" />
+<text x="302" y="134" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#a8e2af" font-weight="700" >GIT LOG -- RECENT COMMITS</text>
+<rect x="631" y="127" width="6" height="6" fill="#8ee4a7" class="led"/>
+<text x="303" y="167" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#819e9b" font-weight="400" >Awaiting first refresh</text>
+<text x="303" y="257" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#7ecfa3" font-weight="400" >$ </text>
+<rect x="321" y="247" width="7" height="11" fill="#7ecfa3" class="cursor"/>
+<rect x="450" y="279" width="40" height="21" fill="#526c70" />
+<rect x="424" y="299" width="92" height="6" fill="#79918e" />
+<rect x="679" y="91" width="246" height="204" fill="#132129" />
+<rect x="685" y="97" width="234" height="192" fill="#587376" />
+<rect x="691" y="103" width="222" height="180" fill="#11212a" />
+<text x="700" y="119" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="700" >GITHUB ACTIVITY</text>
+<text x="700" y="152" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#819e9b" font-weight="400" >Calendar unavailable</text>
+<text x="700" y="179" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#a2b9b4" font-weight="400" >N/A contributions / 1 year</text>
+<path d="M700 187L903 187" stroke="#365158" stroke-width="1" fill="none" />
+<text x="700" y="201" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#bde5c4" font-weight="700" >REPOSITORY LANGUAGES</text>
+<rect x="700" y="208" width="200" height="6" fill="#394d54" />
+<text x="700" y="272" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#789994" font-weight="400" >TOP 4 / SHARE OF ALL BYTES</text>
+<rect x="781" y="295" width="36" height="13" fill="#526c70" />
+<rect x="759" y="307" width="80" height="5" fill="#79918e" />
+<rect x="35" y="331" width="890" height="13" fill="#a38462" />
+<rect x="35" y="344" width="890" height="10" fill="#624f40" />
+<rect x="48" y="354" width="21" height="94" fill="#3e4e50" />
+<rect x="891" y="354" width="21" height="94" fill="#3e4e50" />
+<rect x="64" y="354" width="6" height="94" fill="#72807b" />
+<rect x="891" y="354" width="6" height="94" fill="#72807b" />
+<rect x="47" y="292" width="179" height="38" fill="#738984" />
+<rect x="42" y="291" width="184" height="40" fill="#4c6263" />
+<rect x="49" y="296" width="123" height="29" fill="#11292c" />
+<path d="M55 297L55 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M67 297L67 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M79 297L79 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M91 297L91 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M103 297L103 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M115 297L115 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M127 297L127 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M139 297L139 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M151 297L151 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M163 297L163 324" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M50 300L171 300" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M50 306L171 306" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M50 312L171 312" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M50 318L171 318" stroke="#254647" stroke-width="1" fill="none" />
+<path d="M50 324L171 324" stroke="#254647" stroke-width="1" fill="none" />
+<polyline points="53,310 55,312 57,314 59,316 61,318 63,319 65,318 67,317 69,314 71,311 73,309 75,306 77,304 79,302 81,302 83,303 85,305 87,307 89,309 91,310 93,311 95,311 97,311 99,310 101,310 103,309 105,308 107,308 109,310 111,310 113,313 115,315 117,317 119,318 121,319 123,318 125,316 127,313 129,310 131,308 133,305 135,303 137,302 139,302 141,304 143,305 145,308 147,310 149,310 151,311 153,311 155,310 157,310 159,309 161,308 163,308 165,309 167,310 169,311" fill="none" stroke="#a1eaa9" stroke-width="1.6" class="wave"/>
+<rect x="177" y="303" width="8" height="8" fill="#21373c" />
+<rect x="179" y="305" width="4" height="4" fill="#c2d0bd" />
+<rect x="194" y="303" width="8" height="8" fill="#21373c" />
+<rect x="196" y="305" width="4" height="4" fill="#c2d0bd" />
+<rect x="211" y="303" width="8" height="8" fill="#21373c" />
+<rect x="213" y="305" width="4" height="4" fill="#c2d0bd" />
+<text x="181" y="322" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#e1eadb" font-weight="700" >DSP</text>
+<rect x="237" y="289" width="28" height="42" fill="#14232a" />
+<rect x="241" y="294" width="20" height="32" fill="#3d565a" />
+<rect x="245" y="299" width="12" height="12" fill="#14232a" />
+<rect x="247" y="301" width="8" height="8" fill="#6b8380" />
+<rect x="246" y="316" width="10" height="6" fill="#14232a" />
+<rect x="641" y="289" width="28" height="42" fill="#14232a" />
+<rect x="645" y="294" width="20" height="32" fill="#3d565a" />
+<rect x="649" y="299" width="12" height="12" fill="#14232a" />
+<rect x="651" y="301" width="8" height="8" fill="#6b8380" />
+<rect x="650" y="316" width="10" height="6" fill="#14232a" />
+<polygon points="367,310 548,310 558,328 358,328" fill="#607b7b" />
+<rect x="369" y="313" width="179" height="11" fill="#14252c" />
+<rect x="373" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="373" y="320" width="7" height="3" fill="#79958d" />
+<rect x="383" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="383" y="320" width="7" height="3" fill="#79958d" />
+<rect x="393" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="393" y="320" width="7" height="3" fill="#79958d" />
+<rect x="403" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="403" y="320" width="7" height="3" fill="#79958d" />
+<rect x="413" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="413" y="320" width="7" height="3" fill="#79958d" />
+<rect x="423" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="423" y="320" width="7" height="3" fill="#79958d" />
+<rect x="433" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="433" y="320" width="7" height="3" fill="#79958d" />
+<rect x="443" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="443" y="320" width="7" height="3" fill="#79958d" />
+<rect x="453" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="453" y="320" width="7" height="3" fill="#79958d" />
+<rect x="463" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="463" y="320" width="7" height="3" fill="#79958d" />
+<rect x="473" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="473" y="320" width="7" height="3" fill="#79958d" />
+<rect x="483" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="483" y="320" width="7" height="3" fill="#79958d" />
+<rect x="493" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="493" y="320" width="7" height="3" fill="#79958d" />
+<rect x="503" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="503" y="320" width="7" height="3" fill="#79958d" />
+<rect x="513" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="513" y="320" width="7" height="3" fill="#79958d" />
+<rect x="523" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="523" y="320" width="7" height="3" fill="#79958d" />
+<rect x="533" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="533" y="320" width="7" height="3" fill="#79958d" />
+<rect x="543" y="315" width="7" height="3" fill="#96aaa1" />
+<rect x="543" y="320" width="7" height="3" fill="#79958d" />
+<rect x="564" y="313" width="18" height="15" fill="#788e85" />
+<path d="M573 313L573 319" stroke="#233a3c" stroke-width="1" fill="none" />
+<rect x="700" y="314" width="73" height="15" fill="#47775e" />
+<rect x="716" y="317" width="23" height="9" fill="#162c31" />
+<rect x="745" y="317" width="10" height="9" fill="#b4a47b" />
+<rect x="762" y="319" width="4" height="4" fill="#b9ed93" class="led"/>
+<rect x="703" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="703" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="708" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="708" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="713" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="713" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="718" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="718" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="723" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="723" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="728" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="728" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="733" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="733" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="738" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="738" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="743" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="743" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="748" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="748" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="753" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="753" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="758" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="758" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="763" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="763" y="327" width="2" height="2" fill="#d4c193" />
+<rect x="768" y="314" width="2" height="2" fill="#d4c193" />
+<rect x="768" y="327" width="2" height="2" fill="#d4c193" />
+<path d="M700 321H686V301H668" stroke="#e1ad70" stroke-width="2" fill="none"/>
+<rect x="790" y="315" width="43" height="14" fill="#496e70" />
+<rect x="800" y="318" width="20" height="8" fill="#1b3038" />
+<rect x="825" y="319" width="4" height="4" fill="#e6a977" class="led"/>
+<rect x="850" y="317" width="32" height="5" fill="#26343b" />
+<rect x="878" y="317" width="16" height="5" fill="#a9bcb4" />
+<rect x="846" y="314" width="9" height="11" fill="#ce9365" />
+<rect x="319" y="311" width="17" height="18" fill="#b87c5b" />
+<rect x="336" y="315" width="5" height="9" fill="#b87c5b" />
+<rect x="338" y="317" width="3" height="5" fill="#253840" />
+<rect x="322" y="310" width="11" height="3" fill="#e4b987" />
+<rect x="75" y="359" width="157" height="82" fill="#233b43" />
+<rect x="80" y="363" width="147" height="73" fill="#50676a" />
+<rect x="84" y="367" width="139" height="19" fill="#354e55" />
+<rect x="142" y="371" width="23" height="3" fill="#a7b9a9" />
+<rect x="84" y="390" width="139" height="19" fill="#354e55" />
+<rect x="142" y="394" width="23" height="3" fill="#a7b9a9" />
+<rect x="84" y="413" width="139" height="19" fill="#354e55" />
+<rect x="142" y="417" width="23" height="3" fill="#a7b9a9" />
+<rect x="711" y="363" width="167" height="70" fill="#172931" />
+<rect x="718" y="369" width="153" height="58" fill="#2d464e" />
+<text x="728" y="384" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#a9c8c0" font-weight="400" >EDGE DEVICE / ARM</text>
+<text x="728" y="401" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#a9c8c0" font-weight="400" >DSP + ML WORKBENCH</text>
+<rect x="728" y="410" width="7" height="7" fill="#83d4a0" class="led"/>
+<rect x="740" y="410" width="7" height="7" fill="#e8b16e" class="led"/>
+<rect x="789" y="405" width="75" height="18" fill="#11292c" />
+<rect x="791" y="407" width="3" height="3" fill="#263d49" class="led"/>
+<rect x="791" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="791" y="415" width="3" height="3" fill="#77b59a" />
+<rect x="791" y="419" width="3" height="3" fill="#406f73" />
+<rect x="795" y="407" width="3" height="3" fill="#d5ab69" />
+<rect x="795" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="795" y="415" width="3" height="3" fill="#d5ab69" />
+<rect x="795" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="799" y="407" width="3" height="3" fill="#77b59a" />
+<rect x="799" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="799" y="415" width="3" height="3" fill="#263d49" />
+<rect x="799" y="419" width="3" height="3" fill="#406f73" />
+<rect x="803" y="407" width="3" height="3" fill="#406f73" />
+<rect x="803" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="803" y="415" width="3" height="3" fill="#406f73" />
+<rect x="803" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="807" y="407" width="3" height="3" fill="#263d49" />
+<rect x="807" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="807" y="415" width="3" height="3" fill="#77b59a" />
+<rect x="807" y="419" width="3" height="3" fill="#406f73" class="led"/>
+<rect x="811" y="407" width="3" height="3" fill="#d5ab69" />
+<rect x="811" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="811" y="415" width="3" height="3" fill="#d5ab69" class="led"/>
+<rect x="811" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="815" y="407" width="3" height="3" fill="#77b59a" />
+<rect x="815" y="411" width="3" height="3" fill="#d5ab69" class="led"/>
+<rect x="815" y="415" width="3" height="3" fill="#263d49" />
+<rect x="815" y="419" width="3" height="3" fill="#406f73" />
+<rect x="819" y="407" width="3" height="3" fill="#406f73" class="led"/>
+<rect x="819" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="819" y="415" width="3" height="3" fill="#406f73" />
+<rect x="819" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="823" y="407" width="3" height="3" fill="#263d49" />
+<rect x="823" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="823" y="415" width="3" height="3" fill="#77b59a" />
+<rect x="823" y="419" width="3" height="3" fill="#406f73" />
+<rect x="827" y="407" width="3" height="3" fill="#d5ab69" />
+<rect x="827" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="827" y="415" width="3" height="3" fill="#d5ab69" />
+<rect x="827" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="831" y="407" width="3" height="3" fill="#77b59a" />
+<rect x="831" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="831" y="415" width="3" height="3" fill="#263d49" />
+<rect x="831" y="419" width="3" height="3" fill="#406f73" />
+<rect x="835" y="407" width="3" height="3" fill="#406f73" />
+<rect x="835" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="835" y="415" width="3" height="3" fill="#406f73" />
+<rect x="835" y="419" width="3" height="3" fill="#d5ab69" class="led"/>
+<rect x="839" y="407" width="3" height="3" fill="#263d49" />
+<rect x="839" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="839" y="415" width="3" height="3" fill="#77b59a" class="led"/>
+<rect x="839" y="419" width="3" height="3" fill="#406f73" />
+<rect x="843" y="407" width="3" height="3" fill="#d5ab69" />
+<rect x="843" y="411" width="3" height="3" fill="#d5ab69" class="led"/>
+<rect x="843" y="415" width="3" height="3" fill="#d5ab69" />
+<rect x="843" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="847" y="407" width="3" height="3" fill="#77b59a" class="led"/>
+<rect x="847" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="847" y="415" width="3" height="3" fill="#263d49" />
+<rect x="847" y="419" width="3" height="3" fill="#406f73" />
+<rect x="851" y="407" width="3" height="3" fill="#406f73" />
+<rect x="851" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="851" y="415" width="3" height="3" fill="#406f73" />
+<rect x="851" y="419" width="3" height="3" fill="#d5ab69" />
+<rect x="855" y="407" width="3" height="3" fill="#263d49" />
+<rect x="855" y="411" width="3" height="3" fill="#d5ab69" />
+<rect x="855" y="415" width="3" height="3" fill="#77b59a" />
+<rect x="855" y="419" width="3" height="3" fill="#406f73" />
+<rect x="430" y="398" width="93" height="12" fill="#57757a" />
+<rect x="437" y="410" width="7" height="39" fill="#40585e" />
+<rect x="510" y="410" width="7" height="39" fill="#40585e" />
+<path d="M444 438L510 438" stroke="#40585e" stroke-width="5" fill="none" />
+<g class="bob">
+<rect x="461" y="346" width="33" height="28" fill="#b68d70" />
+<rect x="456" y="343" width="43" height="17" fill="#242f36" />
+<rect x="460" y="338" width="34" height="12" fill="#242f36" />
+<rect x="463" y="374" width="30" height="7" fill="#99745e" />
+<rect x="454" y="380" width="50" height="22" fill="#627f7a" />
+<g class="armL">
+<rect x="443" y="385" width="13" height="23" fill="#627f7a" />
+<rect x="444" y="404" width="11" height="6" fill="#566f6a" />
+</g>
+<g class="armR">
+<rect x="503" y="384" width="13" height="21" fill="#627f7a" />
+<rect x="503" y="402" width="11" height="6" fill="#566f6a" />
+</g>
+<rect x="452" y="401" width="53" height="11" fill="#3b555a" />
+<rect x="451" y="412" width="17" height="17" fill="#263842" />
+<rect x="488" y="412" width="17" height="17" fill="#263842" />
+<rect x="449" y="426" width="22" height="6" fill="#192831" />
+<rect x="486" y="426" width="22" height="6" fill="#192831" />
+</g>
+<rect x="20" y="469" width="920" height="45" fill="#101b23" />
+<rect x="20" y="469" width="920" height="2" fill="#53686a" />
+<text x="38" y="486" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#789994" font-weight="400" >PUBLIC ORIGINAL REPOS</text>
+<text x="38" y="505" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#d2e7c9" font-weight="700" >—</text>
+<text x="255" y="486" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#789994" font-weight="400" >STARS</text>
+<text x="255" y="505" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#d2e7c9" font-weight="700" >—</text>
+<text x="472" y="486" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#789994" font-weight="400" >FOLLOWERS</text>
+<text x="472" y="505" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#d2e7c9" font-weight="700" >—</text>
+<text x="923" y="487" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e2b16c" font-weight="700" text-anchor="end">REFRESH / EVERY 3H</text>
+<text x="923" y="504" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#789994" font-weight="400" text-anchor="end">WEATHER: OPEN-METEO</text>
+</svg>

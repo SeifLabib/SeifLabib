@@ -1,0 +1,193 @@
+"""Render the studio. Run python update.py --demo for local sample artwork."""
+import os, sys, json, urllib.request, urllib.parse, urllib.error, random, math
+from pathlib import Path
+from collections import Counter
+from html import escape
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+ROOT=Path(__file__).resolve().parent
+ASSETS=ROOT/'assets'; ASSETS.mkdir(exist_ok=True)
+
+def request(url, payload=None, github=False):
+    headers={'User-Agent':'embedded-ai-studio','Accept':'application/json'}
+    if github and os.getenv('GH_TOKEN'): headers['Authorization']='Bearer '+os.environ['GH_TOKEN']
+    if payload: headers['Content-Type']='application/json'
+    req=urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None,headers=headers)
+    with urllib.request.urlopen(req,timeout=25) as response: return json.load(response)
+
+def github(path): return request('https://api.github.com'+path,github=True)
+
+def collect():
+    user=os.getenv('GITHUB_REPOSITORY_OWNER', 'SeifLabib'); q=urllib.parse.quote(user,safe='')
+    info=github('/users/'+q); repos=[]; page=1
+    while True:
+        batch=github(f'/users/{q}/repos?type=owner&sort=pushed&per_page=100&page={page}')
+        repos.extend(batch)
+        if len(batch)<100: break
+        page+=1
+    repos=[r for r in repos if not r['private'] and r['name'].lower()!=user.lower()]
+    owned=[r for r in repos if not r['fork']]
+    langs=Counter()
+    for r in owned:
+        langs.update(request(r['languages_url'],github=True))
+    commits=[]
+    for r in repos[:20]:
+        try:
+            for c in github('/repos/'+r['full_name']+'/commits?author='+q+'&per_page=3'):
+                commits.append((c['commit']['author']['date'],r['name'],c['commit']['message'].splitlines()[0]))
+        except urllib.error.HTTPError as e:
+            if e.code not in (404,409): raise
+    commits.sort(reverse=True)
+    calendar=None
+    try:
+        result=request('https://api.github.com/graphql',{'query':'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}}}}','variables':{'u':user}},github=True)
+        calendar=result['data']['user']['contributionsCollection']['contributionCalendar']
+    except (KeyError,TypeError,urllib.error.HTTPError) as e: print('Contribution calendar unavailable:',e)
+    day=None; weather='WEATHER NOT CONFIGURED'; kind='unknown'
+    city=(os.getenv('STUDIO_CITY') or 'Lausanne').strip(); lat=os.getenv('STUDIO_LAT') or '46.5197'; lon=os.getenv('STUDIO_LON') or '6.6323'
+    tz=(os.getenv('STUDIO_TZ') or 'Europe/Zurich').strip()
+    if tz:
+        hour=datetime.now(ZoneInfo(tz)).hour; day=7<=hour<19
+    if lat and lon:
+        try:
+            params=urllib.parse.urlencode({'latitude':lat,'longitude':lon,'current':'temperature_2m,weather_code,is_day','timezone':'auto'})
+            w=request('https://api.open-meteo.com/v1/forecast?'+params)['current']; day=bool(w['is_day']); code=w['weather_code']
+            kind='clear' if code==0 else 'cloud' if code<=3 else 'fog' if code in (45,48) else 'snow' if code in (71,73,75,77,85,86) else 'storm' if code>=95 else 'rain'
+            weather=f'{city or "LOCAL"} / {w["temperature_2m"]:g} C / {kind.upper()}'
+        except (OSError,KeyError,ValueError) as e: print('Weather unavailable:',e); weather='WEATHER UNAVAILABLE'
+    return dict(demo=False, user=user, commits=[(r,m) for _,r,m in commits[:3]], langs=langs.most_common(4), lang_total=sum(langs.values()), total=calendar['totalContributions'] if calendar else None, weeks=[[d['contributionCount'] for d in sorted(w['contributionDays'],key=lambda d:d['weekday'])] if len(w['contributionDays'])==7 else [next((d['contributionCount'] for d in w['contributionDays'] if d['weekday']==i),None) for i in range(7)] for w in calendar['weeks']] if calendar else [], stars=sum(r['stargazers_count'] for r in owned), repos=len(owned), followers=info['followers'], day=day, weather=weather, kind=kind)
+
+def demo():
+    rng=random.Random(9)
+    weeks=[[rng.choice([0,0,0,1,2,4,7]) for _ in range(7)] for _ in range(53)]
+    return dict(demo=True,user='EMBEDDED AI STUDIO',commits=[('audio-dsp','feat: add overlap-add STFT pipeline'),('edge-inference','perf: reduce inference buffer size'),('esp32-lab','fix: synchronize I2S DMA buffers')], langs=[('C++',54),('Python',28),('C',12),('MATLAB',6)],lang_total=100,total=sum(map(sum,weeks)),weeks=weeks,stars=12,repos=8,followers=24,day=False,weather='DEMO CITY / 8 C / RAIN',kind='rain')
+
+class SVG:
+    def __init__(self,w,h): self.s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">']; self.w=w;self.h=h
+    def add(self,x): self.s.append(x)
+    def rect(self,x,y,w,h,c,extra=''): self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" {extra}/>')
+    def line(self,x,y,x2,y2,c,sw=2,extra=''): self.add(f'<path d="M{x} {y}L{x2} {y2}" stroke="{c}" stroke-width="{sw}" fill="none" {extra}/>')
+    def poly(self,p,c,extra=''): self.add(f'<polygon points="{p}" fill="{c}" {extra}/>')
+    def text(self,x,y,t,size=12,c='#d7eadf',bold=False,extra=''):
+        self.add(f'<text x="{x}" y="{y}" font-family="DejaVu Sans Mono, monospace" font-size="{size}" fill="{c}" font-weight="{700 if bold else 400}" {extra}>{escape(str(t))}</text>')
+    def end(self):return '\n'.join(self.s+['</svg>'])
+
+def render(d, character=False):
+    s=SVG(960,530); R=s.rect; T=s.text; L=s.line; P=s.poly
+    s.add('<title>Living embedded AI studio: commit terminal, DSP scope, contribution calendar and weather</title>')
+    s.add('<style>.led{animation:blink 2s steps(1,end) infinite}.rain{animation:fall 1.2s linear infinite}.wave{stroke-dasharray:14 5;animation:flow 1.3s linear infinite}.cursor{animation:blink 1s steps(1,end) infinite}.fan{animation:blink .8s steps(1,end) infinite}.bob{animation:bob 2.1s ease-in-out infinite;transform-origin:480px 392px}.armL{animation:typeL .7s ease-in-out infinite alternate;transform-origin:452px 388px}.armR{animation:typeR .55s ease-in-out infinite alternate;transform-origin:510px 388px}@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}@keyframes fall{from{transform:translateY(-12px)}to{transform:translateY(20px)}}@keyframes flow{to{stroke-dashoffset:-38}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}@keyframes typeL{0%{transform:rotate(0deg)}100%{transform:rotate(-5deg)}}@keyframes typeR{0%{transform:rotate(0deg)}100%{transform:rotate(4deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>')
+    R(0,0,960,530,'#101820'); R(12,12,936,506,'#22313a');R(16,16,928,498,'#15232b');
+    R(20,20,920,53,'#101b23');R(20,70,920,3,'#344c53');R(32,34,8,8,'#8fdfac','class="led"');T(48,44,'EMBEDDED AI // STUDIO',22,'#e1eadb',True);T(49,61,'SIGNAL PROCESSING  /  EDGE INTELLIGENCE  /  SYSTEMS',10,'#819e9b');
+    T(926,43,'DESIGN PREVIEW' if d['demo'] else '@'+d['user'],12,'#e5b66e',True,'text-anchor="end"');T(926,61,'AWAITING FIRST REFRESH' if d.get('pending') else 'SAMPLE DATA' if d['demo'] else 'PUBLIC GITHUB SNAPSHOT',10,'#819e9b',False,'text-anchor="end"')
+    # Wall and floor
+    R(20,73,920,335,'#253840');R(20,408,920,61,'#192a32');R(20,405,920,5,'#43545a');
+    for x in range(20,941,92): L(x,74,x,405,'#293e46',1)
+    for y in range(88,405,35): L(20,y,940,y,'#293e46',1)
+    for y in [428,450,467]: L(20,y,940,y,'#2c4148',1)
+    for x in range(0,960,110): L(480+(x-480)*.76,408,x,469,'#2c4148',1)
+    # window frame, scene clipped
+    R(37,89,224,170,'#14232a');R(43,95,212,158,'#527276');R(49,101,200,146,'#0c202f' if d['day'] is not True else '#6b9caa');
+    s.add('<defs><clipPath id="window"><rect x="49" y="101" width="200" height="146"/></clipPath></defs><g clip-path="url(#window)">')
+    if d['day'] is True: R(181,113,26,26,'#f1d18a');R(175,119,38,14,'#f1d18a')
+    elif d['day'] is False:
+        R(183,111,25,25,'#e0dfb4');R(194,108,20,20,'#0c202f')
+        for x,y in [(65,115),(107,124),(154,109),(225,131),(88,142)]: R(x,y,2,2,'#96bfc4')
+    P('49,207 87,153 104,170 128,143 176,201 205,161 249,213 249,247 49,247','#314b5a');P('49,220 92,179 122,210 155,175 206,226 249,192 249,247 49,247','#274550');
+    for x,y,h in [(59,213,34),(81,220,27),(108,207,40),(146,224,23),(169,215,32),(211,207,40),(230,222,25)]:
+        R(x,y,17,h,'#192f3d');R(x+4,y+5,3,5,'#bca86b');R(x+10,y+15,3,4,'#789b9a')
+    if d['kind'] in ('rain','storm','snow'):
+        s.add('<g class="rain">')
+        for i in range(28):
+            x=51+(i*37)%197;y=102+(i*23)%145
+            if d['kind']=='snow':R(x,y,3,3,'#c9e1e1')
+            else:L(x,y,x-4,y+12,'#709dac',1)
+        s.add('</g>')
+    if d['kind'] in ('cloud','fog','storm'):
+        for x,y in [(54,125),(128,142),(198,116)]:R(x,y,53,8,'#6f8991');R(x+8,y-5,33,5,'#6f8991')
+    s.add('</g>');R(145,101,7,146,'#527276');R(49,171,200,5,'#527276');R(35,253,228,7,'#809b95');
+    R(37,266,224,22,'#14232a');T(45,280,d['weather'][:34],10,'#b7d9d6');
+    # shelf with books, plant
+    R(285,87,377,6,'#718581');R(290,93,367,4,'#15252c');
+    for x,w,h,c in [(300,12,20,'#a56d54'),(314,10,25,'#698e87'),(326,15,18,'#d4a765'),(343,9,23,'#8b8295')]:R(x,87-h,w,h,c)
+    R(622,72,18,15,'#a56d54');R(629,58,4,14,'#6baf84');R(620,60,8,5,'#6baf84');R(633,55,9,6,'#85c99b')
+    # central monitor
+    R(275,102,390,177,'#132129');R(281,108,378,165,'#607a7b');R(287,114,366,153,'#101d25');R(294,120,352,21,'#243b3d');T(302,134,'GIT LOG -- RECENT COMMITS',12,'#a8e2af',True);R(631,127,6,6,'#8ee4a7','class="led"');
+    if not d['commits']:T(303,167,'Awaiting first refresh' if d.get('pending') else 'No matching public commits found.',11,'#819e9b')
+    for i,(repo,msg) in enumerate(d['commits']):
+        yy=157+i*32;T(303,yy,'> '+repo[:42],10,'#e5b66e');T(314,yy+14,msg[:43]+('…' if len(msg)>43 else ''),12,'#bde5c4')
+    T(303,257,'$ ',12,'#7ecfa3');R(321,247,7,11,'#7ecfa3','class="cursor"');R(450,279,40,21,'#526c70');R(424,299,92,6,'#79918e')
+    # secondary monitor
+    R(679,91,246,204,'#132129');R(685,97,234,192,'#587376');R(691,103,222,180,'#11212a');T(700,119,'GITHUB ACTIVITY',12,'#bde5c4',True)
+    palette=['#22383f','#30584e','#477b62','#6bae7d','#a8e4a0']
+    if not d['weeks']:T(700,152,'Calendar unavailable',11,'#819e9b')
+    for i,week in enumerate(d['weeks'][-53:]):
+        for j,v in enumerate(week):
+            if v is None:continue
+            level=0 if v==0 else 1 if v<=2 else 2 if v<=4 else 3 if v<=7 else 4
+            R(700+i*3.85,129+j*5,3.2,4.1,palette[level])
+    T(700,179,f'{d["total"] if d["total"] is not None else "N/A"} contributions / 1 year',10,'#a2b9b4');L(700,187,903,187,'#365158',1);T(700,201,'REPOSITORY LANGUAGES',11,'#bde5c4',True)
+    colors=['#6bae9c','#ddb478','#8a99c1','#be8275'];total=d.get('lang_total',sum(v for _,v in d['langs'])) or 1; xx=700;R(700,208,200,6,'#394d54')
+    for i,(lang,v) in enumerate(d['langs']):
+        width=200*v/total;R(xx,208,width,6,colors[i]);xx+=width
+        y=230+(i//2)*15;x=700+(i%2)*103;R(x,y-8,5,5,colors[i]);T(x+9,y,f'{lang[:10]} {v/total:.0%}',9,'#b7cbc6')
+    T(700,272,'TOP 4 / SHARE OF ALL BYTES',9,'#789994');R(781,295,36,13,'#526c70');R(759,307,80,5,'#79918e')
+    # desk and legs
+    R(35,331,890,13,'#a38462');R(35,344,890,10,'#624f40');R(48,354,21,94,'#3e4e50');R(891,354,21,94,'#3e4e50');R(64,354,6,94,'#72807b');R(891,354,6,94,'#72807b');
+    # oscilloscope below window
+    R(47,292,179,38,'#738984');R(42,291,184,40,'#4c6263');R(49,296,123,29,'#11292c');
+    for x in range(55,170,12):L(x,297,x,324,'#254647',1)
+    for y in range(300,325,6):L(50,y,171,y,'#254647',1)
+    points=' '.join(f'{53+i*2},{310+int(10*math.sin(i*.33)*math.sin(i*.11+.6))}' for i in range(59));s.add(f'<polyline points="{points}" fill="none" stroke="#a1eaa9" stroke-width="1.6" class="wave"/>');
+    for x in (181,198,215):R(x-4,303,8,8,'#21373c');R(x-2,305,4,4,'#c2d0bd')
+    T(181,322,'DSP',9,'#e1eadb',True)
+    # audio speaker
+    for x in [237,641]:
+        R(x,289,28,42,'#14232a');R(x+4,294,20,32,'#3d565a');R(x+8,299,12,12,'#14232a');R(x+10,301,8,8,'#6b8380');R(x+9,316,10,6,'#14232a')
+    # keyboard and mouse
+    P('367,310 548,310 558,328 358,328','#607b7b');R(369,313,179,11,'#14252c')
+    for x in range(373,544,10):
+        R(x,315,7,3,'#96aaa1');R(x,320,7,3,'#79958d')
+    R(564,313,18,15,'#788e85');L(573,313,573,319,'#233a3c',1)
+    # circuit board and wires
+    R(700,314,73,15,'#47775e');R(716,317,23,9,'#162c31');R(745,317,10,9,'#b4a47b');R(762,319,4,4,'#b9ed93','class="led"');
+    for x in range(703,773,5):R(x,314,2,2,'#d4c193');R(x,327,2,2,'#d4c193')
+    s.add('<path d="M700 321H686V301H668" stroke="#e1ad70" stroke-width="2" fill="none"/>');R(790,315,43,14,'#496e70');R(800,318,20,8,'#1b3038');R(825,319,4,4,'#e6a977','class="led"');
+    # soldering iron + mug
+    R(850,317,32,5,'#26343b');R(878,317,16,5,'#a9bcb4');R(846,314,9,11,'#ce9365');R(319,311,17,18,'#b87c5b');R(336,315,5,9,'#b87c5b');R(338,317,3,5,'#253840');R(322,310,11,3,'#e4b987');
+    # workstation drawers and lab labels
+    R(75,359,157,82,'#233b43');R(80,363,147,73,'#50676a');
+    for y in [367,390,413]:R(84,y,139,19,'#354e55');R(142,y+4,23,3,'#a7b9a9')
+    R(711,363,167,70,'#172931');R(718,369,153,58,'#2d464e');T(728,384,'EDGE DEVICE / ARM',10,'#a9c8c0');T(728,401,'DSP + ML WORKBENCH',10,'#a9c8c0');R(728,410,7,7,'#83d4a0','class="led"');R(740,410,7,7,'#e8b16e','class="led"');R(789,405,75,18,'#11292c');
+    for i in range(17):
+        for j in range(4):
+            c=['#263d49','#406f73','#77b59a','#d5ab69'][(i*7+j*3+i*j)%4];R(791+i*4,407+j*4,3,3,c,'class="led"' if (i+j)%7==0 else '')
+    # empty stool / optional engineer
+    R(430,398,93,12,'#57757a');R(437,410,7,39,'#40585e');R(510,410,7,39,'#40585e');L(444,438,510,438,'#40585e',5)
+    if character:
+        # seated engineer seen from behind, with slight typing/bobbing animation
+        s.add('<g class="bob">')
+        R(461,346,33,28,'#b68d70');R(456,343,43,17,'#242f36');R(460,338,34,12,'#242f36');R(463,374,30,7,'#99745e');
+        R(454,380,50,22,'#627f7a');
+        s.add('<g class="armL">')
+        R(443,385,13,23,'#627f7a');R(444,404,11,6,'#566f6a')
+        s.add('</g>')
+        s.add('<g class="armR">')
+        R(503,384,13,21,'#627f7a');R(503,402,11,6,'#566f6a')
+        s.add('</g>')
+        R(452,401,53,11,'#3b555a');R(451,412,17,17,'#263842');R(488,412,17,17,'#263842');R(449,426,22,6,'#192831');R(486,426,22,6,'#192831')
+        s.add('</g>')
+    # footer stats
+    R(20,469,920,45,'#101b23');R(20,469,920,2,'#53686a');
+    for i,(label,val) in enumerate([('PUBLIC ORIGINAL REPOS',d['repos']),('STARS',d['stars']),('FOLLOWERS',d['followers'])]):
+        x=38+i*217;T(x,486,label,10,'#789994');T(x,505,str(val),17,'#d2e7c9',True)
+    T(923,487,'REFRESH / EVERY 3H',10,'#e2b16c',True,'text-anchor="end"');T(923,504,'WEATHER: OPEN-METEO',9,'#789994',False,'text-anchor="end"')
+    return s.end()
+
+def pending():
+    return dict(demo=False,pending=True,user='SeifLabib',commits=[],langs=[],lang_total=0,total=None,weeks=[],stars='—',repos='—',followers='—',day=None,weather='LAUSANNE / AWAITING DATA',kind='unknown')
+
+if __name__=='__main__':
+    data=demo() if '--demo' in sys.argv else pending() if '--pending' in sys.argv else collect()
+    (ASSETS/'studio.svg').write_text(render(data,True),encoding='utf-8')
+    (ASSETS/'studio-no-character.svg').write_text(render(data,False),encoding='utf-8')
+    (ASSETS/'studio-character.svg').write_text(render(data,True),encoding='utf-8')
