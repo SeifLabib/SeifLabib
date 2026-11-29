@@ -78,7 +78,8 @@ DSP_FS = 2048
 DSP_PERIOD = 4
 DSP_NFFT = 128
 DSP_HOP = 32
-DSP_ANIMATION_SECONDS = 8  # both displays play at half real-time, in sync
+STFT_ANIMATION_SECONDS = 64  # 1/16 real-time
+SCOPE_ANIMATION_SECONDS = 128  # 1/32 real-time, independent slow-motion view
 
 
 def synthetic_signal():
@@ -117,11 +118,11 @@ def stft_db(samples):
     return frames
 
 
-def scrolling_group(s, name, x, y, w, h, period_px):
-    # Local clipping and identical time bases: the right edge is the current
-    # synthetic sample time on both displays. CSS runs without JavaScript.
+def scrolling_group(s, name, x, y, w, h, period_px, animation_seconds):
+    # Local clipping with a separately configurable display time base.
+    # Both displays use the same source signal, but different playback speeds.
     s.add(f'<defs><clipPath id="{name}-clip"><rect width="{w}" height="{h}"/></clipPath></defs>')
-    s.add(f'<style>@keyframes {name}-scroll{{from{{transform:translateX(0px)}}to{{transform:translateX(-{period_px}px)}}}} .{name}-scroll{{animation:{name}-scroll {DSP_ANIMATION_SECONDS}s linear infinite}} @media(prefers-reduced-motion:reduce){{.{name}-scroll{{animation:none!important}}}}</style>')
+    s.add(f'<style>@keyframes {name}-scroll{{from{{transform:translateX(0px)}}to{{transform:translateX(-{period_px}px)}}}} .{name}-scroll{{animation:{name}-scroll {animation_seconds}s linear infinite}} @media(prefers-reduced-motion:reduce){{.{name}-scroll{{animation:none!important}}}}</style>')
     s.add(f'<g transform="translate({x} {y})"><g clip-path="url(#{name}-clip)"><g class="{name}-scroll">')
 
 
@@ -136,13 +137,13 @@ def draw_scope(s, samples):
     L(x,y+h/2,x+w,y+h/2,'#486561',.7)
     history = DSP_FS//8  # 125 ms
     period_px = w*len(samples)/history
-    scrolling_group(s,'scope',x,y,w,h,period_px)
+    scrolling_group(s,'scope',x,y,w,h,period_px,SCOPE_ANIMATION_SECONDS)
     # Include the history before t=0, then exactly one complete loop.
     points = ' '.join(f'{i*w/history:.2f},{h/2-samples[(i-history)%len(samples)]*(h/2-2):.2f}'
                       for i in range(len(samples)+history+1))
     s.add(f'<polyline points="{points}" fill="none" stroke="#a1eaa9" stroke-width="1.05" stroke-linejoin="round"/>')
     s.add('</g></g></g>')
-    T(51,315,'125 ms  /  +/-1 FS',9,'#a9c8c0'); R(240,308,5,5,'#83d4a0','class="led"')
+    T(51,315,'125 ms / 1:32 SPEED',9,'#a9c8c0'); R(240,308,5,5,'#83d4a0','class="led"')
 
 
 def draw_spectrogram(s, frames):
@@ -156,7 +157,7 @@ def draw_spectrogram(s, frames):
     history = 2*DSP_FS//DSP_HOP
     period_px = w*len(frames)/history
     cw, ch = w/history, h/len(frames[0])
-    scrolling_group(s,'stft',x,y,w,h,period_px)
+    scrolling_group(s,'stft',x,y,w,h,period_px,STFT_ANIMATION_SECONDS)
     # Adjacent cells with equal color become one SVG path segment. A fixed
     # -65 to 0 dBFS palette makes changing levels meaningful across time.
     paths = [[] for _ in palette]
@@ -248,7 +249,7 @@ def render(d, character=False):
     T(700,272,'TOP 4 / SHARE OF ALL BYTES',9,'#789994');R(781,295,36,13,'#526c70');R(759,307,80,5,'#79918e')
     # desk and legs
     R(35,331,890,13,'#a38462');R(35,344,890,10,'#624f40');R(48,354,21,94,'#3e4e50');R(891,354,21,94,'#3e4e50');R(64,354,6,94,'#72807b');R(891,354,6,94,'#72807b');
-    # Synchronized synthetic audio visualizations.
+    # Shared synthetic signal, independent visual playback speeds.
     samples = synthetic_signal()
     draw_scope(s, samples)
     # audio speaker
