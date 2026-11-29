@@ -47,7 +47,7 @@ I enjoy working close to both the signal and the hardware: from acquiring and pr
 
 `STATUS: AWAITING HARDWARE`
 
-I'm waiting for my replacement ESP32-P4 board before starting my next personal project. I plan to explore embedded DSP and on-device ML using C/C++ and ESP-IDF. The specific application is still to be decided.
+Will be training audio ML models to be deployed on it for different purposes (TBD).
 
 ### Areas of interest
 

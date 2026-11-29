@@ -19,7 +19,7 @@ def github(path): return request('https://api.github.com'+path,github=True)
 
 def collect():
     user=os.getenv('GITHUB_REPOSITORY_OWNER', 'SeifLabib'); q=urllib.parse.quote(user,safe='')
-    info=github('/users/'+q); repos=[]; page=1
+    repos=[]; page=1
     while True:
         batch=github(f'/users/{q}/repos?type=owner&sort=pushed&per_page=100&page={page}')
         repos.extend(batch)
@@ -55,12 +55,12 @@ def collect():
             kind='clear' if code==0 else 'cloud' if code<=3 else 'fog' if code in (45,48) else 'snow' if code in (71,73,75,77,85,86) else 'storm' if code>=95 else 'rain'
             weather=f'{city or "LOCAL"} / {w["temperature_2m"]:g} C / {kind.upper()}'
         except (OSError,KeyError,ValueError) as e: print('Weather unavailable:',e); weather='WEATHER UNAVAILABLE'
-    return dict(demo=False, user=user, commits=[(r,m) for _,r,m in commits[:3]], langs=langs.most_common(4), lang_total=sum(langs.values()), total=calendar['totalContributions'] if calendar else None, weeks=[[d['contributionCount'] for d in sorted(w['contributionDays'],key=lambda d:d['weekday'])] if len(w['contributionDays'])==7 else [next((d['contributionCount'] for d in w['contributionDays'] if d['weekday']==i),None) for i in range(7)] for w in calendar['weeks']] if calendar else [], stars=sum(r['stargazers_count'] for r in owned), repos=len(owned), followers=info['followers'], day=day, weather=weather, kind=kind)
+    return dict(demo=False, user=user, commits=[(r,m) for _,r,m in commits[:3]], langs=langs.most_common(4), lang_total=sum(langs.values()), total=calendar['totalContributions'] if calendar else None, weeks=[[d['contributionCount'] for d in sorted(w['contributionDays'],key=lambda d:d['weekday'])] if len(w['contributionDays'])==7 else [next((d['contributionCount'] for d in w['contributionDays'] if d['weekday']==i),None) for i in range(7)] for w in calendar['weeks']] if calendar else [], repos=len(owned), day=day, weather=weather, kind=kind)
 
 def demo():
     rng=random.Random(9)
     weeks=[[rng.choice([0,0,0,1,2,4,7]) for _ in range(7)] for _ in range(53)]
-    return dict(demo=True,user='EMBEDDED AI STUDIO',commits=[('audio-dsp','feat: add overlap-add STFT pipeline'),('edge-inference','perf: reduce inference buffer size'),('esp32-lab','fix: synchronize I2S DMA buffers')], langs=[('C++',54),('Python',28),('C',12),('MATLAB',6)],lang_total=100,total=sum(map(sum,weeks)),weeks=weeks,stars=12,repos=8,followers=24,day=False,weather='DEMO CITY / 8 C / RAIN',kind='rain')
+    return dict(demo=True,user='EMBEDDED AI STUDIO',commits=[('audio-dsp','feat: add overlap-add STFT pipeline'),('edge-inference','perf: reduce inference buffer size'),('esp32-lab','fix: synchronize I2S DMA buffers')], langs=[('C++',54),('Python',28),('C',12),('MATLAB',6)],lang_total=100,total=sum(map(sum,weeks)),weeks=weeks,repos=8,day=False,weather='DEMO CITY / 8 C / RAIN',kind='rain')
 
 class SVG:
     def __init__(self,w,h): self.s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">']; self.w=w;self.h=h
@@ -78,7 +78,7 @@ DSP_FS = 2048
 DSP_PERIOD = 4
 DSP_NFFT = 128
 DSP_HOP = 32
-STFT_ANIMATION_SECONDS = 64  # 1/16 real-time
+STFT_ANIMATION_SECONDS = 32  # 1/8 real-time
 SCOPE_ANIMATION_SECONDS = 128  # 1/32 real-time, independent slow-motion view
 
 
@@ -186,6 +186,51 @@ def draw_spectrogram(s, frames):
     T(756,436,'0 dBFS',7,'#a9c8c0'); T(864,436,'HANN 128',7,'#a9c8c0',False,'text-anchor="end"')
 
 
+def draw_cat(s):
+    """Pixel-art kitten playing with a ball; CSS animation, no external assets."""
+    R = s.rect
+    s.add("""<style>
+.cat-move{animation:cat-play 14s linear infinite}
+.cat-tail{transform-origin:11px 17px;animation:cat-tail 1.2s steps(4,end) infinite alternate}
+.cat-paw{animation:cat-paw 14s linear infinite}
+.cat-ball{animation:cat-ball 14s linear infinite}
+.cat-blink{animation:cat-blink 5s steps(1,end) infinite}
+@keyframes cat-play{0%,8%{transform:translate(0px,0px)}24%{transform:translate(22px,0px)}32%{transform:translate(36px,-6px)}36%{transform:translate(47px,0px)}50%,61%{transform:translate(47px,0px)}72%{transform:translate(26px,0px)}90%,100%{transform:translate(0px,0px)}}
+@keyframes cat-tail{from{transform:rotate(-10deg)}to{transform:rotate(15deg)}}
+@keyframes cat-paw{0%,32%,44%,55%,100%{transform:translate(0px,0px)}36%,39%,50%{transform:translate(6px,-3px)}}
+@keyframes cat-ball{0%,36%{transform:translateX(0px)}45%,62%{transform:translateX(24px)}88%,100%{transform:translateX(0px)}}
+@keyframes cat-blink{0%,92%,100%{opacity:1}95%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cat-move,.cat-tail,.cat-paw,.cat-ball,.cat-blink{animation:none!important}}
+</style>""")
+    # Clear floor between drawers and chair. All moving parts stay within it.
+    s.add('<g transform="translate(248 428)"><g class="cat-move" shape-rendering="crispEdges">')
+    R(5,31,52,3,'#14252b')
+    # Tail, outlined and striped.
+    s.add('<g class="cat-tail">')
+    s.poly('15,18 9,18 9,13 4,13 4,4 0,4 0,0 8,0 8,9 13,9 13,13 19,13 19,21 15,21','#624b3b')
+    s.poly('15,16 11,16 11,11 6,11 6,2 2,2 2,5 4,5 4,12 9,12 9,18 15,18','#c68b51')
+    R(4,5,4,3,'#e1b16d');R(10,13,5,3,'#96643e')
+    s.add('</g>')
+    # Body, feet, and tabby stripes.
+    s.poly('11,15 16,11 34,11 40,15 40,26 35,29 14,29 9,25 9,19','#624b3b')
+    s.poly('13,16 18,13 33,13 38,17 38,25 33,27 15,27 11,23 11,19','#c68b51')
+    R(17,13,3,7,'#96643e');R(25,13,3,8,'#96643e');R(13,24,18,3,'#e4b982')
+    R(13,26,6,5,'#624b3b');R(14,27,5,4,'#e4b982');R(28,26,7,5,'#624b3b');R(29,27,6,4,'#e4b982')
+    # Head, triangular ears, muzzle and whiskers.
+    s.poly('31,9 31,1 35,1 41,7 48,7 53,1 57,1 57,22 53,26 36,26 30,21 30,12','#624b3b')
+    s.poly('33,10 33,4 35,4 40,9 49,9 54,4 55,4 55,21 51,24 37,24 32,20 32,12','#d39a5a')
+    R(34,5,2,4,'#da9b88');R(52,5,2,4,'#da9b88');R(43,9,3,5,'#96643e');R(47,9,2,3,'#96643e')
+    R(37,15,3,3,'#624b3b');R(50,15,3,3,'#624b3b')
+    R(37,15,3,2,'#d7e4a2','class="cat-blink"');R(50,15,3,2,'#d7e4a2','class="cat-blink"')
+    R(40,19,11,5,'#efc991');R(44,19,3,2,'#9c655a');R(45,21,1,2,'#624b3b');R(32,19,5,1,'#ead5ad');R(53,19,5,1,'#ead5ad')
+    # The forward paw extends to tap the ball.
+    s.add('<g class="cat-paw">');R(36,25,12,6,'#624b3b');R(37,26,10,4,'#e4b982');s.add('</g>')
+    s.add('</g></g>')
+    s.add('<g transform="translate(354 453)"><g class="cat-ball" shape-rendering="crispEdges">')
+    R(0,8,11,2,'#14252b');s.poly('3,0 8,0 11,3 11,7 8,10 3,10 0,7 0,3','#567b84');R(2,2,7,5,'#8bbfc0');R(3,2,3,2,'#d2e7d7');R(6,5,3,3,'#6d9ba2')
+    s.add('</g></g>')
+
+
 def render(d, character=False):
     s=SVG(960,530); R=s.rect; T=s.text; L=s.line; P=s.poly
     s.add('<title>Living embedded AI studio: commit terminal, DSP scope, contribution calendar and weather</title>')
@@ -286,15 +331,15 @@ def render(d, character=False):
         s.add('</g>')
         R(452,401,53,11,'#3b555a');R(451,412,17,17,'#263842');R(488,412,17,17,'#263842');R(449,426,22,6,'#192831');R(486,426,22,6,'#192831')
         s.add('</g>')
+    draw_cat(s)
     # footer stats
     R(20,469,920,45,'#101b23');R(20,469,920,2,'#53686a');
-    for i,(label,val) in enumerate([('PUBLIC ORIGINAL REPOS',d['repos']),('STARS',d['stars']),('FOLLOWERS',d['followers'])]):
-        x=38+i*217;T(x,486,label,10,'#789994');T(x,505,str(val),17,'#d2e7c9',True)
-    T(923,487,'REFRESH / EVERY 3H',10,'#e2b16c',True,'text-anchor="end"');T(923,504,'WEATHER: OPEN-METEO',9,'#789994',False,'text-anchor="end"')
+    T(38,486,'PUBLIC ORIGINAL REPOS',10,'#789994');T(38,505,str(d['repos']),17,'#d2e7c9',True)
+    T(923,487,'REFRESH / EVERY 5H',10,'#e2b16c',True,'text-anchor="end"');T(923,504,'WEATHER: OPEN-METEO',9,'#789994',False,'text-anchor="end"')
     return s.end()
 
 def pending():
-    return dict(demo=False,pending=True,user='SeifLabib',commits=[],langs=[],lang_total=0,total=None,weeks=[],stars='—',repos='—',followers='—',day=None,weather='LAUSANNE / AWAITING DATA',kind='unknown')
+    return dict(demo=False,pending=True,user='SeifLabib',commits=[],langs=[],lang_total=0,total=None,weeks=[],repos='—',day=None,weather='LAUSANNE / AWAITING DATA',kind='unknown')
 
 if __name__=='__main__':
     data=demo() if '--demo' in sys.argv else pending() if '--pending' in sys.argv else collect()

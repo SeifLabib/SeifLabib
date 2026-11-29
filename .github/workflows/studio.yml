@@ -2,7 +2,13 @@ name: Refresh embedded AI studio
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '10 */5 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'update.py'
+      - '.github/workflows/studio.yml'
 permissions:
   contents: write
 concurrency:
