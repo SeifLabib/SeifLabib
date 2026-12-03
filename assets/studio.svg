@@ -94,7 +94,7 @@
 <rect x="35" y="253" width="228" height="7" fill="#809b95" />
 </g>
 <rect x="37" y="205" width="224" height="18" fill="#14232a" />
-<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 4.7 C / CLOUD</text>
+<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 3.8 C / CLOUD</text>
 <rect x="285" y="87" width="377" height="6" fill="#718581" />
 <rect x="290" y="93" width="367" height="4" fill="#15252c" />
 <rect x="300" y="67" width="12" height="20" fill="#a56d54" />
@@ -493,20 +493,21 @@
 <rect x="900.2" y="134" width="3.2" height="4.1" fill="#22383f" />
 <rect x="900.2" y="139" width="3.2" height="4.1" fill="#6bae7d" />
 <rect x="900.2" y="144" width="3.2" height="4.1" fill="#30584e" />
+<rect x="900.2" y="149" width="3.2" height="4.1" fill="#22383f" />
 <text x="700" y="179" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#a2b9b4" font-weight="400" >173 contributions / 1 year</text>
 <path d="M700 187L903 187" stroke="#365158" stroke-width="1" fill="none" />
 <text x="700" y="201" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#bde5c4" font-weight="700" >REPOSITORY LANGUAGES</text>
 <rect x="700" y="208" width="200" height="6" fill="#394d54" />
-<rect x="700" y="208" width="192.23616987467238" height="6" fill="#6bae9c" />
+<rect x="700" y="208" width="192.23611117645942" height="6" fill="#6bae9c" />
 <rect x="700" y="222" width="5" height="5" fill="#6bae9c" />
 <text x="709" y="230" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >Jupyter No 96%</text>
-<rect x="892.2361698746724" y="208" width="5.780443606789243" height="6" fill="#ddb478" />
+<rect x="892.2361111764594" y="208" width="5.78044184176391" height="6" fill="#ddb478" />
 <rect x="803" y="222" width="5" height="5" fill="#ddb478" />
 <text x="812" y="230" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >HTML 3%</text>
-<rect x="898.0166134814617" y="208" width="0.9378457808050235" height="6" fill="#8a99c1" />
+<rect x="898.0165530182234" y="208" width="0.9378454944391881" height="6" fill="#8a99c1" />
 <rect x="700" y="237" width="5" height="5" fill="#8a99c1" />
 <text x="709" y="245" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >Python 0%</text>
-<rect x="898.9544592622667" y="208" width="0.657051104334101" height="6" fill="#be8275" />
+<rect x="898.9543985126626" y="208" width="0.6570509037073111" height="6" fill="#be8275" />
 <rect x="803" y="237" width="5" height="5" fill="#be8275" />
 <text x="812" y="245" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >MATLAB 0%</text>
 <text x="700" y="272" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#789994" font-weight="400" >TOP 4 / SHARE OF ALL BYTES</text>
