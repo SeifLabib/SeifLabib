@@ -112,11 +112,11 @@
 <text x="302" y="134" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#a8e2af" font-weight="700" >GIT LOG -- RECENT COMMITS</text>
 <rect x="631" y="127" width="6" height="6" fill="#8ee4a7" class="led"/>
 <text x="303" y="157" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="171" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >implemented benchmarking metrics for memory…</text>
+<text x="314" y="171" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >minor modifications for reports</text>
 <text x="303" y="189" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="203" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Document memory validation and mutation tes…</text>
+<text x="314" y="203" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Exercise 1 - Memory Manipulation Done</text>
 <text x="303" y="221" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="235" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Added memory stress tests</text>
+<text x="314" y="235" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >benchmarked the functions, updated the READ…</text>
 <text x="303" y="257" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#7ecfa3" font-weight="400" >$ </text>
 <rect x="321" y="247" width="7" height="11" fill="#7ecfa3" class="cursor"/>
 <rect x="450" y="279" width="40" height="21" fill="#526c70" />
@@ -489,24 +489,45 @@
 <rect x="896.35" y="149" width="3.2" height="4.1" fill="#22383f" />
 <rect x="896.35" y="154" width="3.2" height="4.1" fill="#30584e" />
 <rect x="896.35" y="159" width="3.2" height="4.1" fill="#22383f" />
-<rect x="900.2" y="129" width="3.2" height="4.1" fill="#22383f" />
-<text x="700" y="179" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#a2b9b4" font-weight="400" >174 contributions / 1 year</text>
-<path d="M700 187L903 187" stroke="#365158" stroke-width="1" fill="none" />
-<text x="700" y="201" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#bde5c4" font-weight="700" >REPOSITORY LANGUAGES</text>
-<rect x="700" y="208" width="200" height="6" fill="#394d54" />
-<rect x="700" y="208" width="192.20157349492877" height="6" fill="#6bae9c" />
-<rect x="700" y="222" width="5" height="5" fill="#6bae9c" />
-<text x="709" y="230" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >Jupyter No 96%</text>
-<rect x="892.2015734949288" y="208" width="5.779403311291068" height="6" fill="#ddb478" />
-<rect x="803" y="222" width="5" height="5" fill="#ddb478" />
-<text x="812" y="230" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >HTML 3%</text>
-<rect x="897.9809768062198" y="208" width="0.9376769984744411" height="6" fill="#8a99c1" />
-<rect x="700" y="237" width="5" height="5" fill="#8a99c1" />
-<text x="709" y="245" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >Python 0%</text>
-<rect x="898.9186538046943" y="208" width="0.6569328560901241" height="6" fill="#be8275" />
-<rect x="803" y="237" width="5" height="5" fill="#be8275" />
-<text x="812" y="245" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#b7cbc6" font-weight="400" >MATLAB 0%</text>
-<text x="700" y="272" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#789994" font-weight="400" >TOP 4 / SHARE OF ALL BYTES</text>
+<rect x="900.2" y="129" width="3.2" height="4.1" fill="#30584e" />
+<rect x="900.2" y="134" width="3.2" height="4.1" fill="#6bae7d" />
+<text x="700" y="174" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#a2b9b4" font-weight="400" >178 contributions / 1 year</text>
+<path d="M700 181L903 181" stroke="#365158" stroke-width="1" fill="none" />
+<text x="700" y="193" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >CODEBASE / SOURCE LINES</text>
+<rect x="700" y="198" width="200" height="5" fill="#394d54" />
+<rect x="700" y="198" width="150.94884653961887" height="5" fill="#6bae9c" />
+<rect x="700" y="204" width="5" height="5" fill="#6bae9c" />
+<text x="708" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 75.5%</text>
+<rect x="850.9488465396189" y="198" width="33.09127382146439" height="5" fill="#ddb478" />
+<rect x="803" y="204" width="5" height="5" fill="#ddb478" />
+<text x="811" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >MATLAB 16.5%</text>
+<rect x="884.0401203610833" y="198" width="5.921765295887663" height="5" fill="#db9aaa" />
+<rect x="700" y="214" width="5" height="5" fill="#db9aaa" />
+<text x="708" y="221" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 3.0%</text>
+<rect x="889.9618856569709" y="198" width="5.368104312938817" height="5" fill="#a5a5a5" />
+<rect x="803" y="214" width="5" height="5" fill="#a5a5a5" />
+<text x="811" y="221" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C 2.7%</text>
+<rect x="895.3299899699098" y="198" width="4.2848545636910735" height="5" fill="#a8a2ce" />
+<rect x="700" y="224" width="5" height="5" fill="#a8a2ce" />
+<text x="708" y="231" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C/C++ hdr 2.1%</text>
+<rect x="899.6148445336008" y="198" width="0.38515546639919757" height="5" fill="#53676e" />
+<rect x="803" y="224" width="5" height="5" fill="#53676e" />
+<text x="811" y="231" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Other 0.2%</text>
+<path d="M700 234L903 234" stroke="#365158" stroke-width="0.7" fill="none" />
+<text x="700" y="242" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >RECENT / 30D LINES CHANGED</text>
+<rect x="700" y="247" width="200" height="5" fill="#394d54" />
+<rect x="700" y="247" width="88.76404494382022" height="5" fill="#db9aaa" />
+<rect x="700" y="253" width="5" height="5" fill="#db9aaa" />
+<text x="708" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 44.4%</text>
+<rect x="788.7640449438202" y="247" width="71.12359550561797" height="5" fill="#a5a5a5" />
+<rect x="803" y="253" width="5" height="5" fill="#a5a5a5" />
+<text x="811" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C 35.6%</text>
+<rect x="859.8876404494381" y="247" width="29.55056179775281" height="5" fill="#6bae9c" />
+<rect x="700" y="263" width="5" height="5" fill="#6bae9c" />
+<text x="708" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 14.8%</text>
+<rect x="889.4382022471909" y="247" width="10.561797752808989" height="5" fill="#53676e" />
+<rect x="803" y="263" width="5" height="5" fill="#53676e" />
+<text x="811" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Other 5.3%</text>
 <rect x="781" y="295" width="36" height="13" fill="#526c70" />
 <rect x="759" y="307" width="80" height="5" fill="#79918e" />
 <rect x="35" y="331" width="890" height="13" fill="#a38462" />
