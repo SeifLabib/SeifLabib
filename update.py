@@ -1,9 +1,10 @@
 """Render the studio. Run python update.py --demo for local sample artwork."""
 import os, sys, json, urllib.request, urllib.parse, urllib.error, random, math
-from pathlib import Path
+import re, io, tokenize, subprocess, tempfile, difflib
+from pathlib import Path, PurePosixPath
 from collections import Counter
 from html import escape
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parent
 ASSETS=ROOT/'assets'; ASSETS.mkdir(exist_ok=True)
@@ -17,6 +18,263 @@ def request(url, payload=None, github=False):
 
 def github(path): return request('https://api.github.com'+path,github=True)
 
+# Language metrics: public original repositories, default branch only.
+# Codebase = nonblank, non-comment physical source lines. Activity = added
+# and removed normalized source lines in the owner's non-merge commits.
+# No notebook outputs, generated disassemblies, build or vendor directories.
+ACTIVITY_DAYS = 30
+EXTENSIONS = {
+    '.c':'C', '.cc':'C++', '.cpp':'C++', '.cxx':'C++', '.c++':'C++',
+    '.hpp':'C++', '.hh':'C++', '.hxx':'C++', '.ipp':'C++', '.tpp':'C++',
+    '.h':'C/C++ hdr', '.py':'Python', '.pyw':'Python', '.m':'MATLAB',
+    '.s':'Assembly', '.asm':'Assembly', '.rs':'Rust', '.go':'Go',
+    '.java':'Java', '.js':'JavaScript', '.jsx':'JavaScript', '.ts':'TypeScript',
+    '.tsx':'TypeScript', '.cs':'C#', '.sh':'Shell', '.bash':'Shell',
+    '.v':'Verilog', '.sv':'Verilog', '.vhd':'VHDL', '.vhdl':'VHDL',
+    '.cu':'CUDA', '.cuh':'CUDA', '.r':'R', '.jl':'Julia', '.lua':'Lua',
+    '.f':'Fortran', '.f90':'Fortran', '.f95':'Fortran', '.rb':'Ruby',
+    '.kt':'Kotlin', '.swift':'Swift', '.ino':'C++', '.cmake':'CMake',
+}
+EXCLUDED_DIRS = {'build','dist','out','_build','cmake-build-debug','cmake-build-release',
+    'vendor','vendors','third_party','third-party','thirdparty','external','extern',
+    'node_modules','managed_components','__pycache__','.venv','venv',
+    '.ipynb_checkpoints','.git','.github','generated','disassembly','disassemblies'}
+NOTEBOOK_LANGS = {'python':'Python','python3':'Python','python2':'Python',
+    'ipython':'Python','c':'C','c++':'C++','cpp':'C++','cxx':'C++',
+    'matlab':'MATLAB','octave':'MATLAB','julia':'Julia','r':'R','rust':'Rust',
+    'bash':'Shell','sh':'Shell','javascript':'JavaScript','typescript':'TypeScript'}
+C_STYLE = {'C','C++','C/C++ hdr','CUDA','Rust','Go','Java','JavaScript',
+    'TypeScript','C#','Verilog','Kotlin','Swift'}
+# Preserve quoted strings while removing C-style comments, including multiline ones.
+C_TOKENS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*[\s\S]*?(?:\*/|\Z)|//[^\n]*')
+
+
+def candidate(path):
+    p = PurePosixPath(path)
+    if any(part.lower() in EXCLUDED_DIRS or part.lower().startswith('cmake-build-')
+           for part in p.parts[:-1]):
+        return False
+    return p.suffix.lower() in EXTENSIONS or p.suffix.lower() == '.ipynb' or p.name == 'CMakeLists.txt'
+
+
+def strip_hash_comments(text):
+    # tokenize respects quoted # characters and multiline Python strings.
+    lines = text.splitlines()
+    complete = True
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+            if tok.type == tokenize.COMMENT:
+                row, col = tok.start
+                lines[row-1] = lines[row-1][:col]
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        # Incomplete cells / intermediate commits can be invalid Python.
+        # Any already-tokenized comments remain removed.
+        complete = False
+    return [line.strip() for line in lines if line.strip() and (complete or not line.lstrip().startswith('#'))]
+
+
+def source_lines(text, lang):
+    if lang in C_STYLE:
+        text = C_TOKENS.sub(lambda m: (' ' + '\n'*m.group().count('\n'))
+                           if m.group().startswith(('/*','//')) else m.group(), text)
+    elif lang == 'Python':
+        return strip_hash_comments(text)
+    elif lang == 'MATLAB':
+        text = re.sub(r'(?ms)^\s*%\{.*?^\s*%\}', '', text)
+        text = re.sub(r"'(?:''|[^'\n])*'|\"(?:\"\"|[^\"\n])*\"|%[^\n]*",
+                      lambda m: '' if m.group().startswith('%') else m.group(), text)
+    elif lang == 'Assembly':
+        # # can also mean an ARM immediate: only treat it as a full-line comment.
+        text = re.sub(r'(?m)^\s*(?:#|;|@|//)[^\n]*', '', text)
+        text = re.sub(r'/\*[\s\S]*?(?:\*/|\Z)', lambda m:'\n'*m.group().count('\n'), text)
+    elif lang in {'Shell','R','Julia','Ruby','CMake'}:
+        text = re.sub(r'(?m)^\s*#[^\n]*', '', text)
+    elif lang in {'VHDL','Lua'}:
+        text = re.sub(r'(?m)^\s*--[^\n]*', '', text)
+    elif lang == 'Fortran':
+        text = re.sub(r'(?m)^\s*![^\n]*', '', text)
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def code_content(path, raw):
+    """Return (language, normalized source lines), ignoring non-source data."""
+    if not candidate(path) or not raw or b'\x00' in raw:
+        return None, []
+    try:
+        text = raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return None, []
+    ext = PurePosixPath(path).suffix.lower()
+    if ext == '.ipynb':
+        try:
+            nb = json.loads(text)
+            meta = nb.get('metadata', {})
+            name = (meta.get('language_info', {}).get('name') or
+                    meta.get('kernelspec', {}).get('language') or
+                    meta.get('kernelspec', {}).get('name') or '').lower()
+            lang = NOTEBOOK_LANGS.get(name)
+            if not lang:
+                return None, []  # Do not guess an unknown kernel language.
+            lines = []
+            for cell in nb.get('cells', []):
+                if cell.get('cell_type') == 'code':
+                    src = cell.get('source', '')
+                    lines.extend(source_lines(''.join(src), lang))
+            return lang, lines
+        except (ValueError, TypeError, AttributeError):
+            return None, []
+    lang = EXTENSIONS.get(ext, 'CMake' if PurePosixPath(path).name=='CMakeLists.txt' else None)
+    # Git-tracked objdump listings often use .s/.asm rather than .txt.
+    if lang == 'Assembly' and (re.search(r'(?mi)^\s*Disassembly of section\b|file format\s+\S+', text)
+            or len(re.findall(r'(?m)^\s*[0-9a-fA-F]+:\s+[0-9a-fA-F]{2,8}\s', text)) >= 3):
+        return None, []
+    # Common generated-file declarations; .gitattributes handled separately.
+    if re.search(r'(?im)^(?:\s*(?://|#|/\*|\*|;|%)\s*)[^\n]*(?:automatically generated|auto-generated|generated file.*do not edit|generated by .*do not edit)', '\n'.join(text.splitlines()[:15])):
+        return None, []
+    return lang, source_lines(text, lang) if lang else []
+
+
+def git_run(repo, *args, data=None, timeout=120):
+    # Only read Git objects; never check out or execute repository code.
+    env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1',
+               GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM='1')
+    return subprocess.run(['git', '-C', str(repo), *args], input=data,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          check=True, timeout=timeout, env=env).stdout
+
+
+def tracked_paths(repo, rev):
+    entries = git_run(repo, 'ls-tree', '-r', '-z', rev).split(b'\0')
+    result = []
+    for entry in entries:
+        if not entry:
+            continue
+        meta, path = entry.split(b'\t', 1)
+        mode, typ, oid = meta.split()
+        name = path.decode('utf-8', 'surrogateescape')
+        if typ == b'blob' and mode in (b'100644', b'100755') and candidate(name):
+            result.append(name)
+    return result
+
+
+def allowed_paths(repo, rev, paths):
+    if not paths or rev is None:
+        return set()
+    # Honor explicit Linguist exclusion attributes at each scanned revision.
+    # Extension-based language detection is intentional (e.g. .c stays C).
+    attrs = ('linguist-generated','linguist-vendored','linguist-documentation')
+    raw = git_run(repo, 'check-attr', '--source='+rev, '-z', '--stdin', *attrs,
+                  data=b'\0'.join(p.encode('utf-8','surrogateescape') for p in paths)+b'\0')
+    fields = raw.split(b'\0')
+    blocked = set()
+    for i in range(0,len(fields)-1,3):
+        path, attr, val = fields[i:i+3]
+        if val.lower() in (b'set', b'true', b'1', b'yes'):
+            blocked.add(path.decode('utf-8','surrogateescape'))
+    return set(paths)-blocked
+
+
+def read_source(repo, rev, path, allowed):
+    if not rev or path not in allowed:
+        return None, []
+    # Missing files on one side of a change are normal.
+    try:
+        raw = git_run(repo, 'show', rev+':'+path)
+    except subprocess.CalledProcessError as exc:
+        if b'does not exist in' in exc.stderr or b'exists on disk, but not in' in exc.stderr:
+            return None, []
+        raise
+    return code_content(path, raw)
+
+
+def change_counts(old, new):
+    a, x = old; b, y = new
+    result = Counter()
+    if a != b:
+        if a and x: result[a] += len(x)
+        if b and y: result[b] += len(y)
+    elif a and x != y:
+        # Compare code-only lines, so notebook output and comment-only edits
+        # do not count. Replacements contribute a deletion and an addition.
+        for op,i,j,k,l in difflib.SequenceMatcher(None,x,y,autojunk=False).get_opcodes():
+            if op != 'equal': result[a] += (j-i)+(l-k)
+    return result
+
+
+def changed_paths(repo, sha, parent):
+    args = ['diff-tree','-r','--no-commit-id','--name-status','-z','-M']
+    args += [parent,sha] if parent else ['--root',sha]
+    data = git_run(repo,*args).split(b'\0')
+    pairs=[]; i=0
+    while i < len(data)-1:
+        status=data[i]; i+=1
+        name=data[i].decode('utf-8','surrogateescape'); i+=1
+        if status.startswith((b'R',b'C')):
+            new=data[i].decode('utf-8','surrogateescape'); i+=1
+            old=name if status.startswith(b'R') else None
+        else:
+            old=None if status.startswith(b'A') else name
+            new=None if status.startswith(b'D') else name
+        old=old if old and candidate(old) else None
+        new=new if new and candidate(new) else None
+        if old or new: pairs.append((old,new))
+    return pairs
+
+
+def scan_repo(repo, commit_shas):
+    head = git_run(repo,'rev-parse','HEAD').decode().strip()
+    base, recent = Counter(), Counter()
+    paths = tracked_paths(repo,head)
+    allowed = allowed_paths(repo,head,paths)
+    for path in sorted(allowed):
+        lang, lines = read_source(repo,head,path,allowed)
+        if lang and lines: base[lang] += len(lines)
+    for sha in commit_shas:
+        parents = git_run(repo,'rev-list','--parents','-n','1',sha).decode().split()[1:]
+        if len(parents)>1: continue  # Avoid counting merged commits twice.
+        parent=parents[0] if parents else None
+        pairs=changed_paths(repo,sha,parent)
+        before=allowed_paths(repo,parent,[a for a,b in pairs if a])
+        after=allowed_paths(repo,sha,[b for a,b in pairs if b])
+        for a,b in pairs:
+            old=read_source(repo,parent,a,before) if a else (None,[])
+            new=read_source(repo,sha,b,after) if b else (None,[])
+            recent.update(change_counts(old,new))
+    return base,recent
+
+
+def collect_language_metrics(owned,user):
+    """Use GitHub to identify the account's commits, Git to inspect source."""
+    base, recent=Counter(),Counter()
+    now=datetime.now(timezone.utc)
+    since=(now-timedelta(days=ACTIVITY_DAYS)).isoformat()
+    failures=[]
+    with tempfile.TemporaryDirectory(prefix='studio-code-') as temp:
+        for index,r in enumerate(owned):
+            name=r['full_name']; branch=r['default_branch']; path=Path(temp)/str(index)
+            try:
+                # A bare, single-branch clone avoids executing repository code.
+                # Full history is necessary for the parents of recent commits.
+                git_run(temp,'clone','--bare','--single-branch','--no-tags','--quiet',
+                        '--branch',branch,'https://github.com/'+name+'.git',str(path),timeout=240)
+                head=git_run(path,'rev-parse','HEAD').decode().strip()
+                shas=[]; page=1
+                while True:
+                    params=urllib.parse.urlencode(dict(sha=head,author=user,since=since,
+                        until=now.isoformat(),per_page=100,page=page))
+                    batch=github('/repos/'+name+'/commits?'+params)
+                    shas.extend(c['sha'] for c in batch)
+                    if len(batch)<100: break
+                    page+=1
+                b,a=scan_repo(path,dict.fromkeys(shas))
+                base.update(b); recent.update(a)
+                print(f'{name}: {sum(b.values())} source lines, {sum(a.values())} recent changed lines')
+            except (OSError,subprocess.SubprocessError,ValueError,KeyError) as exc:
+                print(f'Language metrics unavailable for {name}: {exc}',file=sys.stderr)
+                failures.append(name)
+    return base,recent,failures
+
+
 def collect():
     user=os.getenv('GITHUB_REPOSITORY_OWNER', 'SeifLabib'); q=urllib.parse.quote(user,safe='')
     repos=[]; page=1
@@ -27,9 +285,7 @@ def collect():
         page+=1
     repos=[r for r in repos if not r['private'] and r['name'].lower()!=user.lower()]
     owned=[r for r in repos if not r['fork']]
-    langs=Counter()
-    for r in owned:
-        langs.update(request(r['languages_url'],github=True))
+    langs, recent, metric_failures = collect_language_metrics(owned, user)
     commits=[]
     for r in repos[:20]:
         try:
@@ -55,12 +311,12 @@ def collect():
             kind='clear' if code==0 else 'cloud' if code<=3 else 'fog' if code in (45,48) else 'snow' if code in (71,73,75,77,85,86) else 'storm' if code>=95 else 'rain'
             weather=f'{city or "LOCAL"} / {w["temperature_2m"]:g} C / {kind.upper()}'
         except (OSError,KeyError,ValueError) as e: print('Weather unavailable:',e); weather='WEATHER UNAVAILABLE'
-    return dict(demo=False, user=user, commits=[(r,m) for _,r,m in commits[:3]], langs=langs.most_common(4), lang_total=sum(langs.values()), total=calendar['totalContributions'] if calendar else None, weeks=[[d['contributionCount'] for d in sorted(w['contributionDays'],key=lambda d:d['weekday'])] if len(w['contributionDays'])==7 else [next((d['contributionCount'] for d in w['contributionDays'] if d['weekday']==i),None) for i in range(7)] for w in calendar['weeks']] if calendar else [], repos=len(owned), day=day, weather=weather, kind=kind)
+    return dict(demo=False, user=user, commits=[(r,m) for _,r,m in commits[:3]], langs=langs.most_common(), lang_total=sum(langs.values()), recent=recent.most_common(), recent_total=sum(recent.values()), metric_failures=metric_failures, total=calendar['totalContributions'] if calendar else None, weeks=[[d['contributionCount'] for d in sorted(w['contributionDays'],key=lambda d:d['weekday'])] if len(w['contributionDays'])==7 else [next((d['contributionCount'] for d in w['contributionDays'] if d['weekday']==i),None) for i in range(7)] for w in calendar['weeks']] if calendar else [], repos=len(owned), day=day, weather=weather, kind=kind)
 
 def demo():
     rng=random.Random(9)
     weeks=[[rng.choice([0,0,0,1,2,4,7]) for _ in range(7)] for _ in range(53)]
-    return dict(demo=True,user='EMBEDDED AI STUDIO',commits=[('audio-dsp','feat: add overlap-add STFT pipeline'),('edge-inference','perf: reduce inference buffer size'),('esp32-lab','fix: synchronize I2S DMA buffers')], langs=[('C++',54),('Python',28),('C',12),('MATLAB',6)],lang_total=100,total=sum(map(sum,weeks)),weeks=weeks,repos=8,day=False,weather='DEMO CITY / 8 C / RAIN',kind='rain')
+    return dict(demo=True,user='EMBEDDED AI STUDIO',commits=[('audio-dsp','feat: add overlap-add STFT pipeline'),('edge-inference','perf: reduce inference buffer size'),('esp32-lab','fix: synchronize I2S DMA buffers')], langs=[('C++',54),('Python',28),('C',12),('MATLAB',6)],lang_total=100,recent=[('C++',65),('C',30),('Python',5)],recent_total=100,metric_failures=[],total=sum(map(sum,weeks)),weeks=weeks,repos=8,day=False,weather='DEMO CITY / 8 C / RAIN',kind='rain')
 
 class SVG:
     def __init__(self,w,h): self.s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">']; self.w=w;self.h=h
@@ -286,12 +542,39 @@ def render(d, character=False):
             if v is None:continue
             level=0 if v==0 else 1 if v<=2 else 2 if v<=4 else 3 if v<=7 else 4
             R(700+i*3.85,129+j*5,3.2,4.1,palette[level])
-    T(700,179,f'{d["total"] if d["total"] is not None else "N/A"} contributions / 1 year',10,'#a2b9b4');L(700,187,903,187,'#365158',1);T(700,201,'REPOSITORY LANGUAGES',11,'#bde5c4',True)
-    colors=['#6bae9c','#ddb478','#8a99c1','#be8275'];total=d.get('lang_total',sum(v for _,v in d['langs'])) or 1; xx=700;R(700,208,200,6,'#394d54')
-    for i,(lang,v) in enumerate(d['langs']):
-        width=200*v/total;R(xx,208,width,6,colors[i]);xx+=width
-        y=230+(i//2)*15;x=700+(i%2)*103;R(x,y-8,5,5,colors[i]);T(x+9,y,f'{lang[:10]} {v/total:.0%}',9,'#b7cbc6')
-    T(700,272,'TOP 4 / SHARE OF ALL BYTES',9,'#789994');R(781,295,36,13,'#526c70');R(759,307,80,5,'#79918e')
+    T(700,174,f'{d["total"] if d["total"] is not None else "N/A"} contributions / 1 year',9,'#a2b9b4')
+    L(700,181,903,181,'#365158',1)
+    # Two compact, independent language distributions on the same monitor.
+    colors={'C':'#a5a5a5','C++':'#db9aaa','C/C++ hdr':'#a8a2ce','Python':'#6bae9c',
+            'MATLAB':'#ddb478','Assembly':'#e2a66e','CMake':'#7eb6c5'}
+    def distribution(y, title, values, total, max_categories=None):
+        T(700,y,title,10,'#bde5c4',True)
+        R(700,y+5,200,5,'#394d54')
+        if not total:
+            msg = 'Awaiting refresh' if d.get('pending') else 'Unavailable' if d.get('metric_failures') else 'No counted lines'
+            T(700,y+23,msg,9,'#819e9b')
+            return
+        entries=values[:5] if max_categories is None else values[:max_categories]
+        remainder=total-sum(v for _,v in entries)
+        if remainder:
+            if max_categories is not None:
+                # Reserve the final legend slot for the remaining languages.
+                entries=entries[:max_categories-1]
+                remainder=total-sum(v for _,v in entries)
+            entries=entries+[('Other',remainder)]
+        xx=700
+        for i,(lang,v) in enumerate(entries):
+            col=colors.get(lang,'#657d99' if lang!='Other' else '#53676e')
+            width=200*v/total; R(xx,y+5,width,5,col); xx+=width
+            lx=700+(i%2)*103; ly=y+18+(i//2)*10
+            R(lx,ly-7,5,5,col)
+            pct=v/total*100
+            label=f'{pct:.1f}%' if pct>=.1 else '<0.1%'
+            T(lx+8,ly,f'{lang[:10]} {label}',8.5,'#b7cbc6')
+    distribution(193,'CODEBASE / SOURCE LINES',d['langs'],d['lang_total'])
+    L(700,234,903,234,'#365158',.7)
+    distribution(242,'RECENT / 30D LINES CHANGED',d.get('recent',[]),d.get('recent_total',0), max_categories=4)
+    R(781,295,36,13,'#526c70');R(759,307,80,5,'#79918e')
     # desk and legs
     R(35,331,890,13,'#a38462');R(35,344,890,10,'#624f40');R(48,354,21,94,'#3e4e50');R(891,354,21,94,'#3e4e50');R(64,354,6,94,'#72807b');R(891,354,6,94,'#72807b');
     # Shared synthetic signal, independent visual playback speeds.
@@ -335,11 +618,13 @@ def render(d, character=False):
     # footer stats
     R(20,469,920,45,'#101b23');R(20,469,920,2,'#53686a');
     T(38,486,'PUBLIC ORIGINAL REPOS',10,'#789994');T(38,505,str(d['repos']),17,'#d2e7c9',True)
+    if d.get('metric_failures'):
+        T(480,492,f'LANGUAGE SCAN PARTIAL / {len(d["metric_failures"])} REPOS SKIPPED',9,'#e5b66e',True,'text-anchor="middle"')
     T(923,487,'REFRESH / EVERY 5H',10,'#e2b16c',True,'text-anchor="end"');T(923,504,'WEATHER: OPEN-METEO',9,'#789994',False,'text-anchor="end"')
     return s.end()
 
 def pending():
-    return dict(demo=False,pending=True,user='SeifLabib',commits=[],langs=[],lang_total=0,total=None,weeks=[],repos='—',day=None,weather='LAUSANNE / AWAITING DATA',kind='unknown')
+    return dict(demo=False,pending=True,user='SeifLabib',commits=[],langs=[],lang_total=0,recent=[],recent_total=0,metric_failures=[],total=None,weeks=[],repos='—',day=None,weather='LAUSANNE / AWAITING DATA',kind='unknown')
 
 if __name__=='__main__':
     data=demo() if '--demo' in sys.argv else pending() if '--pending' in sys.argv else collect()

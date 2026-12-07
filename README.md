@@ -24,6 +24,7 @@ I enjoy working close to both the signal and the hardware: from acquiring and pr
 | :--- | :--- |
 | **[Lab in Signal & Image Processing](https://github.com/SeifLabib/Lab-in-Signal-Image-Processing)** | Image processing, object detection, tracking and deep learning lab work |
 | **[Automatic Speech Processing](https://github.com/SeifLabib/Automatic-Speech-Processing)** | Speech processing laboratory notebooks, lecture notes and learning resources |
+| **[Embedded C/C++ Lab](https://github.com/SeifLabib/Embedded-C-CPP-Lab)** | C/C++ Fundamentals, low-level algorithms, processor architecture and performance optimization |
 
 ### Professional experience
 
