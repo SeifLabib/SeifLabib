@@ -50,10 +50,15 @@
 <g transform="translate(0 89) scale(1 .69) translate(0 -89)">
 <rect x="37" y="89" width="224" height="170" fill="#14232a" />
 <rect x="43" y="95" width="212" height="158" fill="#527276" />
-<rect x="49" y="101" width="200" height="146" fill="#6b9caa" />
+<rect x="49" y="101" width="200" height="146" fill="#0c202f" />
 <defs><clipPath id="window"><rect x="49" y="101" width="200" height="146"/></clipPath></defs><g clip-path="url(#window)">
-<rect x="181" y="113" width="26" height="26" fill="#f1d18a" />
-<rect x="175" y="119" width="38" height="14" fill="#f1d18a" />
+<rect x="183" y="111" width="25" height="25" fill="#e0dfb4" />
+<rect x="194" y="108" width="20" height="20" fill="#0c202f" />
+<rect x="65" y="115" width="2" height="2" fill="#96bfc4" />
+<rect x="107" y="124" width="2" height="2" fill="#96bfc4" />
+<rect x="154" y="109" width="2" height="2" fill="#96bfc4" />
+<rect x="225" y="131" width="2" height="2" fill="#96bfc4" />
+<rect x="88" y="142" width="2" height="2" fill="#96bfc4" />
 <polygon points="49,207 87,153 104,170 128,143 176,201 205,161 249,213 249,247 49,247" fill="#314b5a" />
 <polygon points="49,220 92,179 122,210 155,175 206,226 249,192 249,247 49,247" fill="#274550" />
 <rect x="59" y="213" width="17" height="34" fill="#192f3d" />
@@ -89,7 +94,7 @@
 <rect x="35" y="253" width="228" height="7" fill="#809b95" />
 </g>
 <rect x="37" y="205" width="224" height="18" fill="#14232a" />
-<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 2 C / CLOUD</text>
+<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 1 C / CLOUD</text>
 <rect x="285" y="87" width="377" height="6" fill="#718581" />
 <rect x="290" y="93" width="367" height="4" fill="#15252c" />
 <rect x="300" y="67" width="12" height="20" fill="#a56d54" />
@@ -487,6 +492,7 @@
 <rect x="900.2" y="129" width="3.2" height="4.1" fill="#30584e" />
 <rect x="900.2" y="134" width="3.2" height="4.1" fill="#a8e4a0" />
 <rect x="900.2" y="139" width="3.2" height="4.1" fill="#30584e" />
+<rect x="900.2" y="144" width="3.2" height="4.1" fill="#22383f" />
 <text x="700" y="174" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#a2b9b4" font-weight="400" >182 contributions / 1 year</text>
 <path d="M700 181L903 181" stroke="#365158" stroke-width="1" fill="none" />
 <text x="700" y="193" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >CODEBASE / SOURCE LINES</text>
