@@ -50,15 +50,10 @@
 <g transform="translate(0 89) scale(1 .69) translate(0 -89)">
 <rect x="37" y="89" width="224" height="170" fill="#14232a" />
 <rect x="43" y="95" width="212" height="158" fill="#527276" />
-<rect x="49" y="101" width="200" height="146" fill="#0c202f" />
+<rect x="49" y="101" width="200" height="146" fill="#6b9caa" />
 <defs><clipPath id="window"><rect x="49" y="101" width="200" height="146"/></clipPath></defs><g clip-path="url(#window)">
-<rect x="183" y="111" width="25" height="25" fill="#e0dfb4" />
-<rect x="194" y="108" width="20" height="20" fill="#0c202f" />
-<rect x="65" y="115" width="2" height="2" fill="#96bfc4" />
-<rect x="107" y="124" width="2" height="2" fill="#96bfc4" />
-<rect x="154" y="109" width="2" height="2" fill="#96bfc4" />
-<rect x="225" y="131" width="2" height="2" fill="#96bfc4" />
-<rect x="88" y="142" width="2" height="2" fill="#96bfc4" />
+<rect x="181" y="113" width="26" height="26" fill="#f1d18a" />
+<rect x="175" y="119" width="38" height="14" fill="#f1d18a" />
 <polygon points="49,207 87,153 104,170 128,143 176,201 205,161 249,213 249,247 49,247" fill="#314b5a" />
 <polygon points="49,220 92,179 122,210 155,175 206,226 249,192 249,247 49,247" fill="#274550" />
 <rect x="59" y="213" width="17" height="34" fill="#192f3d" />
@@ -82,13 +77,19 @@
 <rect x="230" y="222" width="17" height="25" fill="#192f3d" />
 <rect x="234" y="227" width="3" height="5" fill="#bca86b" />
 <rect x="240" y="237" width="3" height="4" fill="#789b9a" />
+<rect x="54" y="125" width="53" height="8" fill="#6f8991" />
+<rect x="62" y="120" width="33" height="5" fill="#6f8991" />
+<rect x="128" y="142" width="53" height="8" fill="#6f8991" />
+<rect x="136" y="137" width="33" height="5" fill="#6f8991" />
+<rect x="198" y="116" width="53" height="8" fill="#6f8991" />
+<rect x="206" y="111" width="33" height="5" fill="#6f8991" />
 </g>
 <rect x="145" y="101" width="7" height="146" fill="#527276" />
 <rect x="49" y="171" width="200" height="5" fill="#527276" />
 <rect x="35" y="253" width="228" height="7" fill="#809b95" />
 </g>
 <rect x="37" y="205" width="224" height="18" fill="#14232a" />
-<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 6.1 C / CLEAR</text>
+<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 4.1 C / CLOUD</text>
 <rect x="285" y="87" width="377" height="6" fill="#718581" />
 <rect x="290" y="93" width="367" height="4" fill="#15252c" />
 <rect x="300" y="67" width="12" height="20" fill="#a56d54" />
@@ -106,11 +107,11 @@
 <text x="302" y="134" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#a8e2af" font-weight="700" >GIT LOG -- RECENT COMMITS</text>
 <rect x="631" y="127" width="6" height="6" fill="#8ee4a7" class="led"/>
 <text x="303" y="157" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="171" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Generated Missing Plot - Code Size under O2…</text>
+<text x="314" y="171" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Implementation Done for CLZ &amp; CTZ</text>
 <text x="303" y="189" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="203" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Updated Main.cpp - Minor Modification</text>
+<text x="314" y="203" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Generated Missing Plot - Code Size under O2…</text>
 <text x="303" y="221" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#e5b66e" font-weight="400" >&gt; Embedded-C-CPP-Lab</text>
-<text x="314" y="235" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Added Disassembly Code for all O2-optimized…</text>
+<text x="314" y="235" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#bde5c4" font-weight="400" >Updated Main.cpp - Minor Modification</text>
 <text x="303" y="257" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#7ecfa3" font-weight="400" >$ </text>
 <rect x="321" y="247" width="7" height="11" fill="#7ecfa3" class="cursor"/>
 <rect x="450" y="279" width="40" height="21" fill="#526c70" />
@@ -486,43 +487,44 @@
 <rect x="900.2" y="129" width="3.2" height="4.1" fill="#22383f" />
 <rect x="900.2" y="134" width="3.2" height="4.1" fill="#22383f" />
 <rect x="900.2" y="139" width="3.2" height="4.1" fill="#22383f" />
-<text x="700" y="174" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#a2b9b4" font-weight="400" >189 contributions / 1 year</text>
+<rect x="900.2" y="144" width="3.2" height="4.1" fill="#30584e" />
+<text x="700" y="174" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#a2b9b4" font-weight="400" >190 contributions / 1 year</text>
 <path d="M700 181L903 181" stroke="#365158" stroke-width="1" fill="none" />
 <text x="700" y="193" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >CODEBASE / SOURCE LINES</text>
 <rect x="700" y="198" width="200" height="5" fill="#394d54" />
-<rect x="700" y="198" width="146.60381732478172" height="5" fill="#6bae9c" />
+<rect x="700" y="198" width="144.96275071633238" height="5" fill="#6bae9c" />
 <rect x="700" y="204" width="5" height="5" fill="#6bae9c" />
-<text x="708" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 73.3%</text>
-<rect x="846.6038173247817" y="198" width="31.86770728691755" height="5" fill="#ddb478" />
+<text x="708" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 72.5%</text>
+<rect x="844.9627507163324" y="198" width="31.51098376313276" height="5" fill="#ddb478" />
 <rect x="803" y="204" width="5" height="5" fill="#ddb478" />
-<text x="811" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >MATLAB 15.9%</text>
-<rect x="878.4715246116994" y="198" width="11.776524225330345" height="5" fill="#db9aaa" />
+<text x="811" y="211" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >MATLAB 15.8%</text>
+<rect x="876.4737344794652" y="198" width="13.883476599808978" height="5" fill="#db9aaa" />
 <rect x="700" y="214" width="5" height="5" fill="#db9aaa" />
-<text x="708" y="221" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 5.9%</text>
-<rect x="890.2480488370297" y="198" width="5.169615949308399" height="5" fill="#a5a5a5" />
+<text x="708" y="221" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 6.9%</text>
+<rect x="890.3572110792742" y="198" width="5.111747851002866" height="5" fill="#a5a5a5" />
 <rect x="803" y="214" width="5" height="5" fill="#a5a5a5" />
 <text x="811" y="221" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C 2.6%</text>
-<rect x="895.4176647863382" y="198" width="4.188238930530871" height="5" fill="#a8a2ce" />
+<rect x="895.468958930277" y="198" width="4.141356255969437" height="5" fill="#a8a2ce" />
 <rect x="700" y="224" width="5" height="5" fill="#a8a2ce" />
 <text x="708" y="231" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C/C++ hdr 2.1%</text>
-<rect x="899.605903716869" y="198" width="0.3940962831311336" height="5" fill="#53676e" />
+<rect x="899.6103151862465" y="198" width="0.38968481375358166" height="5" fill="#53676e" />
 <rect x="803" y="224" width="5" height="5" fill="#53676e" />
 <text x="811" y="231" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Other 0.2%</text>
 <path d="M700 234L903 234" stroke="#365158" stroke-width="0.7" fill="none" />
 <text x="700" y="242" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >RECENT / 30D LINES CHANGED</text>
 <rect x="700" y="247" width="200" height="5" fill="#394d54" />
-<rect x="700" y="247" width="115.53292106220444" height="5" fill="#db9aaa" />
+<rect x="700" y="247" width="124.6103896103896" height="5" fill="#db9aaa" />
 <rect x="700" y="253" width="5" height="5" fill="#db9aaa" />
-<text x="708" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 57.8%</text>
-<rect x="815.5329210622044" y="247" width="46.05311022189887" height="5" fill="#a5a5a5" />
+<text x="708" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C++ 62.3%</text>
+<rect x="824.6103896103896" y="247" width="41.103896103896105" height="5" fill="#a5a5a5" />
 <rect x="803" y="253" width="5" height="5" fill="#a5a5a5" />
-<text x="811" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C 23.0%</text>
-<rect x="861.5860312841033" y="247" width="30.774827209894507" height="5" fill="#6bae9c" />
+<text x="811" y="260" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >C 20.6%</text>
+<rect x="865.7142857142857" y="247" width="27.467532467532468" height="5" fill="#6bae9c" />
 <rect x="700" y="263" width="5" height="5" fill="#6bae9c" />
-<text x="708" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 15.4%</text>
-<rect x="892.3608584939979" y="247" width="7.639141506002183" height="5" fill="#53676e" />
+<text x="708" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Python 13.7%</text>
+<rect x="893.1818181818181" y="247" width="6.818181818181818" height="5" fill="#53676e" />
 <rect x="803" y="263" width="5" height="5" fill="#53676e" />
-<text x="811" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Other 3.8%</text>
+<text x="811" y="270" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#b7cbc6" font-weight="400" >Other 3.4%</text>
 <rect x="781" y="295" width="36" height="13" fill="#526c70" />
 <rect x="759" y="307" width="80" height="5" fill="#79918e" />
 <rect x="35" y="331" width="890" height="13" fill="#a38462" />
