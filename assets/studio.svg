@@ -94,7 +94,7 @@
 <rect x="35" y="253" width="228" height="7" fill="#809b95" />
 </g>
 <rect x="37" y="205" width="224" height="18" fill="#14232a" />
-<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 5.3 C / CLOUD</text>
+<text x="45" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#b7d9d6" font-weight="400" >Lausanne / 4.9 C / CLOUD</text>
 <rect x="285" y="87" width="377" height="6" fill="#718581" />
 <rect x="290" y="93" width="367" height="4" fill="#15252c" />
 <rect x="300" y="67" width="12" height="20" fill="#a56d54" />
@@ -494,6 +494,7 @@
 <rect x="900.2" y="139" width="3.2" height="4.1" fill="#22383f" />
 <rect x="900.2" y="144" width="3.2" height="4.1" fill="#30584e" />
 <rect x="900.2" y="149" width="3.2" height="4.1" fill="#30584e" />
+<rect x="900.2" y="154" width="3.2" height="4.1" fill="#22383f" />
 <text x="700" y="174" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#a2b9b4" font-weight="400" >191 contributions / 1 year</text>
 <path d="M700 181L903 181" stroke="#365158" stroke-width="1" fill="none" />
 <text x="700" y="193" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#bde5c4" font-weight="700" >CODEBASE / SOURCE LINES</text>
